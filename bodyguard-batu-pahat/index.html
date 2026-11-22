@@ -1132,6 +1132,14 @@ html[lang^="zh"] body { line-break: strict; }
   .hero-bg::after { background: linear-gradient(to top, var(--paper) 22%, rgba(11, 17, 25, .88) 48%, rgba(11, 17, 25, .78) 70%, rgba(11, 17, 25, .7)); }
 }
 
+/* KL service pages */
+.price-table { width: 100%; max-width: 520px; border-collapse: collapse; margin-top: 18px; font-size: 16px; }
+.price-table th, .price-table td { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.price-table th { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); font-weight: 600; border-bottom-color: var(--line-strong); }
+.price-table td:last-child, .price-table th:last-child { text-align: right; font-family: var(--font-display); color: var(--steel-hi); }
+.guide .checks { margin-top: 18px; }
+.city-facts dd small { display: block; margin-top: 6px; font-size: .78em; font-weight: 400; line-height: 1.5; color: var(--steel); }
+
 </style>
 <meta property="og:locale" content="en_MY"><link rel="canonical" href="https://www.vvipmsia.com/bodyguard-batu-pahat/"><link rel="alternate" hreflang="en" href="https://www.vvipmsia.com/bodyguard-batu-pahat/"><link rel="alternate" hreflang="zh-Hans" href="https://www.vvipmsia.com/zh/bodyguard-batu-pahat/"><link rel="alternate" hreflang="x-default" href="https://www.vvipmsia.com/bodyguard-batu-pahat/"><script type="application/ld+json" id="ld-page">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.vvipmsia.com/"},{"@type":"ListItem","position":2,"name":"Areas we serve","item":"https://www.vvipmsia.com/#coverage"},{"@type":"ListItem","position":3,"name":"Batu Pahat","item":"https://www.vvipmsia.com/bodyguard-batu-pahat/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you provide bodyguards in Batu Pahat?","acceptedAnswer":{"@type":"Answer","text":"Yes. Batu Pahat is one of the cities we cover, for bodyguard cum driver, executive protection, chauffeur and charter arrangements."}},{"@type":"Question","name":"How much is a bodyguard in Batu Pahat?","acceptedAnswer":{"@type":"Answer","text":"A bodyguard cum driver is RM450 for 8 hours (car not included), overtime RM40 per hour. City Alphard and airport transfers are priced separately; see our services page."}},{"@type":"Question","name":"Can you pick me up from the airport in Batu Pahat?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tell us your flight and we arrange the chauffeur and, if needed, a bodyguard. Airports: Nearest: Senai International Airport (Johor Bahru) or KLIA."}}]},{"@type":"Service","name":"Bodyguard in Batu Pahat","serviceType":"Bodyguard and chauffeur service","provider":{"@id":"https://www.vvipmsia.com/#org"},"areaServed":{"@type":"City","name":"Batu Pahat"}}]}</script></head>
 <body>
@@ -1320,6 +1328,7 @@ html[lang^="zh"] body { line-break: strict; }
       <div class="acc-panel" id="cfaq-2" role="region" aria-labelledby="cfaq-t-2"><div><p>Yes. Tell us your flight and we arrange the chauffeur and, if needed, a bodyguard. Airports: Nearest: Senai International Airport (Johor Bahru) or KLIA.</p></div></div>
     </div></div>
     </section>
+    
     <nav class="section city-links" aria-label="Other cities">
       <h2 class="chip-label rv" style="margin-bottom:20px">Other cities</h2>
       <ul class="city-list rv"><li><a href="/bodyguard-kuala-lumpur/">Bodyguard in Kuala Lumpur <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li><li><a href="/bodyguard-johor-bahru/">Bodyguard in Johor Bahru <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li><li><a href="/bodyguard-penang/">Bodyguard in Penang <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li><li><a href="/bodyguard-thailand/">Bodyguard in Thailand <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></li></ul>
@@ -1339,6 +1348,9 @@ html[lang^="zh"] body { line-break: strict; }
     </div>
   </section></div>
 </section>
+
+<!-- KL SERVICE PAGES -->
+
 
 <!-- NOT FOUND -->
 
@@ -2108,7 +2120,7 @@ const PROJECTS = [
     lines: { en: ['Private', 'Chauffeur'], zh: ['私人司机', '按小时'] },
     summary: { en: `Premium city transport with a dedicated professional chauffeur, ideal for business meetings, shopping, dining and personal appointments. ${RATE_ALPHARD} per hour (minimum 3 hours), ${RATE_ALPHARD_NIGHT} per hour after midnight. Long‑distance travel is quoted separately.`, zh: `专属专业司机，市区高端出行，适合商务会议、购物、用餐和私人约会。每小时 ${RATE_ALPHARD}（最少 3 小时），凌晨 12 点后每小时 ${RATE_ALPHARD_NIGHT}。长途另外报价。` },
     arrange: { en: ['Experienced VVIP team chauffeur', 'Toyota Alphard with pilot seats, or an equivalent premium vehicle on request', 'Transport for business meetings, shopping, dining and city errands', 'Dedicated chauffeur at your disposal between stops', 'Flexible hourly booking'], zh: ['VVIP 团队资深专业司机', 'Toyota Alphard 航空座椅版，或按要求安排同级豪华车', '商务会议、购物、用餐、市内办事接送', '每一站之间专属司机随时待命', '按小时弹性预约'] },
-    setup: { en: [['Service', 'Private chauffeur with Alphard'], ['Rate guide', `${RATE_ALPHARD} per hour<small>Minimum 3 hours. After 12am ${RATE_ALPHARD_NIGHT}/hour. City area only, airport not included</small>`], ['Areas', AREAS.en], ['Tell us', 'Date, start time, hours needed']], zh: [['服务', '私人司机（Alphard）'], ['价格参考', `${RATE_ALPHARD} / 小时<small>最少 3 小时。凌晨 12 点后 ${RATE_ALPHARD_NIGHT} / 小时。只限市区，不包括机场</small>`], ['地区', AREAS.zh], ['请告诉我们', '日期、开始时间、需要几个小时']] },
+    setup: { en: [['Service', 'Private chauffeur with Alphard'], ['Rate guide', `${RATE_ALPHARD} per hour<small>Minimum 3 hours, fuel and tolls included. After 12am ${RATE_ALPHARD_NIGHT}/hour. City area only, airport not included</small>`], ['Areas', AREAS.en], ['Tell us', 'Date, start time, hours needed']], zh: [['服务', '私人司机（Alphard）'], ['价格参考', `${RATE_ALPHARD} / 小时<small>最少 3 小时，含油费过路费。凌晨 12 点后 ${RATE_ALPHARD_NIGHT} / 小时。只限市区，不包括机场</small>`], ['地区', AREAS.zh], ['请告诉我们', '日期、开始时间、需要几个小时']] },
     second: { img: '/images/driver-hands.webp', alt: { en: 'VVIP chauffeur at the wheel', zh: 'VVIP 司机握着方向盘' } },
   },
   {
@@ -2191,7 +2203,7 @@ const PROCESS = [
 const FAQ = [
   [{ en: 'Which areas do you cover?', zh: '服务哪些地区？' }, { en: 'Kuala Lumpur, Johor Bahru, Batu Pahat and Penang in Malaysia, and Thailand. For other places, ask us first.', zh: '马来西亚的吉隆坡、新山、峇株巴辖、槟城，还有泰国。其他地方请先问我们。' }],
   [{ en: 'How much is a bodyguard cum driver?', zh: '保镖兼司机怎么收费？' }, { en: `${RATE_BODYGUARD} for 8 hours, car not included (the bodyguard drives your car). Overtime is ${RATE_OT} per hour. Outstation trips add ${RATE_OUT} per day.`, zh: `${RATE_BODYGUARD} / 8 小时，不包车（保镖开你的车）。超时 ${RATE_OT} / 小时。去外地出差每天加 ${RATE_OUT}。` }],
-  [{ en: 'How much are city Alphard and airport transfers?', zh: '市区包车和机场接送怎么收费？' }, { en: `City Alphard with chauffeur is ${RATE_ALPHARD} per hour, minimum 3 hours, and ${RATE_ALPHARD_NIGHT} per hour after midnight. City area only. Airport transfers are a separate service, quoted per trip by airport and destination.`, zh: `市区包车（Alphard 配司机）${RATE_ALPHARD} / 小时，最少 3 小时；凌晨 12 点后 ${RATE_ALPHARD_NIGHT} / 小时。只限市区。机场接送是另一项服务，按趟报价，看机场和目的地。` }],
+  [{ en: 'How much are city Alphard and airport transfers?', zh: '市区包车和机场接送怎么收费？' }, { en: `City Alphard with chauffeur is ${RATE_ALPHARD} per hour, minimum 3 hours, and ${RATE_ALPHARD_NIGHT} per hour after midnight, fuel and tolls included. City area only. Airport transfers are a separate service, quoted per trip by airport and destination.`, zh: `市区包车（Alphard 配司机）${RATE_ALPHARD} / 小时，最少 3 小时；凌晨 12 点后 ${RATE_ALPHARD_NIGHT} / 小时，含油费过路费。只限市区。机场接送是另一项服务，按趟报价，看机场和目的地。` }],
   [{ en: 'How are long-distance charters and private jets priced?', zh: '长途包车和私人飞机怎么收费？' }, { en: 'Both are quoted on request. Send us the route, dates and number of passengers on WhatsApp.', zh: '都按需求报价。在 WhatsApp 把路线、日期和人数发给我们就好。' }],
   [{ en: 'What is the Thailand one‑stop service?', zh: '泰国一站式服务包括什么？' }, { en: 'Police escorts, military bodyguards, local guides and translators, helicopter flights, Chao Phraya river cruises, luxury hotel booking and more, all arranged by our team. Ask on WhatsApp for the full price list.', zh: '警察护送、军人保镖、当地向导兼翻译、直升机观光、湄南河游船、豪华酒店预订等等，都由我们团队安排。完整价目表请在 WhatsApp 问我们。' }],
   [{ en: 'What should I tell you when I enquire?', zh: '咨询的时候要提供什么？' }, { en: 'The services you need and the security or chauffeur setup, the service date and destination, and your preferred private jet model if applicable.', zh: '需要的服务和保镖 / 司机配置、服务日期和地点，需要包机的话加上想要的机型。' }],
@@ -2467,6 +2479,155 @@ function renderProject(p) {
 
 
 /* =========================================================================
+   KUALA LUMPUR SERVICE PAGES: one page per kind of search
+   ========================================================================= */
+const KL_AREAS = { en: 'KLCC, Bukit Bintang, Bangsar, Mont Kiara, Chow Kit, Brickfields and the rest of the city. Petaling Jaya and other Klang Valley areas: ask us.', zh: 'KLCC、武吉免登、孟沙、满家乐、秋杰、十五碑和市内其他地区。八打灵再也和巴生谷其他地区请先问我们。' };
+const hrs = (h, r) => `RM${(h * parseInt(r.replace(/\D/g, ''), 10)).toLocaleString('en-US')}`;
+const GUIDES = [
+  {
+    slug: 'chauffeur-service-kl', img: '/images/driver-hands.webp', picks: ['city-alphard', 'airport-transfers', 'business', 'charter'],
+    chip: { en: 'Kuala Lumpur · Private chauffeur', zh: '吉隆坡 · 私人司机' },
+    h1: { en: 'Chauffeur service in <em class=k>Kuala Lumpur</em>, by the hour', zh: '<em class=k>吉隆坡</em>私人司机，按小时包车' },
+    lead: { en: `A Toyota Alphard with a professional chauffeur around KL, booked by the hour: ${RATE_ALPHARD} per hour, minimum 3 hours. For meetings, shopping, dinners and errands, with the car waiting between stops. Fuel and tolls included, Chinese-speaking drivers available.`, zh: `吉隆坡市内 Toyota Alphard 配专业司机，按小时计：每小时 ${RATE_ALPHARD}，最少 3 小时。开会、购物、吃饭、办事都可以，每一站之间车子在等你。含油费和过路费，有中文司机。` },
+    facts: [[{ en: 'Vehicle', zh: '车型' }, { en: 'Toyota Alphard with pilot seats<small>Chinese and English-speaking drivers</small>', zh: 'Toyota Alphard 航空座椅版<small>中文、英文司机</small>' }], [{ en: 'Rate', zh: '价格' }, { en: `${RATE_ALPHARD}/hour, minimum 3 hours<small>Fuel and tolls included. After 12am ${RATE_ALPHARD_NIGHT}/hour</small>`, zh: `${RATE_ALPHARD} / 小时，最少 3 小时<small>含油费、过路费。凌晨 12 点后 ${RATE_ALPHARD_NIGHT} / 小时</small>` }], [{ en: 'Area', zh: '范围' }, { en: 'Kuala Lumpur city area<small>Airport runs priced separately</small>', zh: '吉隆坡市区<small>机场接送另外报价</small>' }], [{ en: 'How to book', zh: '怎么预约' }, UI.cityBook]],
+    table: { head: { en: ['Hours', 'Price'], zh: ['时数', '价格'] }, rows: [3, 4, 5, 8, 10, 12].map((h) => [{ en: `${h} hours`, zh: `${h} 小时` }, { en: hrs(h, RATE_ALPHARD), zh: hrs(h, RATE_ALPHARD) }]), note: { en: `All prices include the driver, fuel and tolls. Day rate ${RATE_ALPHARD}/hour, after 12am ${RATE_ALPHARD_NIGHT}/hour. Long-distance trips are quoted separately.`, zh: `所有价格已包含司机、油费和过路费。白天每小时 ${RATE_ALPHARD}，凌晨 12 点后每小时 ${RATE_ALPHARD_NIGHT}。长途另外报价。` } },
+    body: [[{ en: 'What you get', zh: '你会得到什么' }, { en: 'An experienced VVIP team chauffeur and a Toyota Alphard for as many hours as you book. The chauffeur stays with you between stops, so there is no waiting for rides and no parking to find. A bodyguard can be added for business meetings or late nights.', zh: '一位 VVIP 团队的资深司机和一辆 Toyota Alphard，订多少小时就跟你多少小时。每一站之间司机都在等，不用叫车、不用找停车位。商务会面或夜晚行程也可以加配保镖。' }], [{ en: 'Where we drive', zh: '服务范围' }, KL_AREAS]],
+    faq: [
+      [{ en: 'How much is a private driver in KL per hour?', zh: '吉隆坡私人司机一小时多少钱？' }, { en: `An Alphard with chauffeur is ${RATE_ALPHARD} per hour, minimum 3 hours (${hrs(3, RATE_ALPHARD)}). After 12am it is ${RATE_ALPHARD_NIGHT} per hour.`, zh: `Alphard 配司机每小时 ${RATE_ALPHARD}，最少 3 小时（${hrs(3, RATE_ALPHARD)}）。凌晨 12 点后每小时 ${RATE_ALPHARD_NIGHT}。` }],
+      [{ en: 'Can I hire a driver for a full day in Kuala Lumpur?', zh: '可以在吉隆坡包司机一整天吗？' }, { en: `Yes. Book the hours you need: 8 hours is ${hrs(8, RATE_ALPHARD)} and 10 hours is ${hrs(10, RATE_ALPHARD)}.`, zh: `可以，按需要的时数订：8 小时 ${hrs(8, RATE_ALPHARD)}，10 小时 ${hrs(10, RATE_ALPHARD)}。` }],
+      [{ en: 'Does the hourly rate include airport transfers?', zh: '按小时包车包括机场接送吗？' }, { en: 'No. The hourly rate is for the city area. Airport transfers are a separate service, quoted per trip.', zh: '不包括。按小时的价格只限市区，机场接送是另一项服务，按趟报价。' }],
+      [{ en: 'Does the price include fuel and tolls?', zh: '价格包括油费和过路费吗？' }, { en: 'Yes. The price includes the driver, fuel and tolls.', zh: '包括。价格已含司机、油费和过路费。' }],
+      [{ en: 'Do you have Chinese-speaking drivers?', zh: '有中文司机吗？' }, { en: 'Yes. Tell us when you book and we assign a Chinese-speaking driver. You can also message us on WhatsApp in Chinese.', zh: '有。预约时说一声，我们安排会讲中文的司机。也可以直接用中文在 WhatsApp 联系我们。' }],
+    ],
+    meta: [{ en: `Chauffeur Service KL ${RATE_ALPHARD}/hour | VVIP MSIA`, zh: `吉隆坡私人司机 ${RATE_ALPHARD}/小时 | VVIP MSIA` }, { en: `Alphard with chauffeur in Kuala Lumpur, ${RATE_ALPHARD}/hour, minimum 3 hours, fuel and tolls included. Chinese-speaking drivers. Book on WhatsApp.`, zh: `吉隆坡 Alphard 配司机，每小时 ${RATE_ALPHARD}，最少 3 小时，含油费过路费，有中文司机。WhatsApp 预约。` }],
+    service: { en: 'Chauffeur service Kuala Lumpur', zh: '吉隆坡私人司机' }, price: RATE_ALPHARD, unit: 'per hour',
+  },
+  {
+    slug: 'klia-airport-transfer', img: '/images/driver-rain.webp', picks: ['airport-transfers', 'city-alphard', 'celebrity', 'private-jet'],
+    chip: { en: 'Kuala Lumpur · Airport transfer', zh: '吉隆坡 · 机场接送' },
+    h1: { en: '<em class=k>KLIA</em> airport transfer by Alphard', zh: '<em class=k>KLIA</em> 机场 Alphard 接送' },
+    lead: { en: 'Private Alphard with chauffeur between KLIA, KLIA2 or Subang Airport and your hotel, home or office in Kuala Lumpur. We track your flight and meet you at arrivals. Chinese-speaking drivers available.', zh: 'KLIA、KLIA2 或梳邦机场，到吉隆坡的酒店、住家或办公室，Alphard 配司机私人接送。我们跟进航班，在入境大厅接你。有中文司机。' },
+    facts: [[{ en: 'Airports', zh: '机场' }, { en: 'KLIA, KLIA2, Subang (Sultan Abdul Aziz Shah)', zh: 'KLIA、KLIA2、梳邦（苏丹阿都阿兹沙）' }], [{ en: 'Vehicle', zh: '车型' }, { en: 'Toyota Alphard or equivalent', zh: 'Toyota Alphard 或同级车' }], [{ en: 'Rate', zh: '价格' }, { en: 'Quoted per trip<small>Fuel and tolls included</small>', zh: '按趟报价<small>含油费和过路费</small>' }], [{ en: 'How to book', zh: '怎么预约' }, UI.cityBook]],
+    routes: { en: ['KLIA / KLIA2 to KLCC', 'KLIA / KLIA2 to Bukit Bintang', 'KLIA / KLIA2 to Mont Kiara and Bangsar', 'KLIA / KLIA2 to Petaling Jaya', 'Subang Airport to KL city', 'KLIA to Genting Highlands'], zh: ['KLIA / KLIA2 到 KLCC', 'KLIA / KLIA2 到武吉免登', 'KLIA / KLIA2 到满家乐、孟沙', 'KLIA / KLIA2 到八打灵再也', '梳邦机场到吉隆坡市区', 'KLIA 到云顶高原'] },
+    body: [[{ en: 'What you get', zh: '你会得到什么' }, { en: 'An experienced chauffeur, a Toyota Alphard, real-time flight tracking and a meet-and-greet at arrivals. Add a bodyguard for VIP arrivals, or connect the transfer with a private jet at Subang.', zh: '资深司机、Toyota Alphard、实时跟进航班，在入境大厅专人接机。VIP 抵达可以加配保镖，也可以和梳邦机场的私人飞机行程衔接。' }]],
+    faq: [
+      [{ en: 'How much is an Alphard from KLIA to KLCC?', zh: 'KLIA 到 KLCC 坐 Alphard 多少钱？' }, { en: 'Airport transfers are quoted per trip. Send us your flight, date and destination on WhatsApp and we reply with the price.', zh: '机场接送按趟报价。在 WhatsApp 发航班、日期和目的地给我们，我们回复价格。' }],
+      [{ en: 'Do you pick up at KLIA2?', zh: 'KLIA2 也接吗？' }, { en: 'Yes. KLIA, KLIA2 and Subang Airport.', zh: '接。KLIA、KLIA2 和梳邦机场都可以。' }],
+      [{ en: 'What if my flight is delayed?', zh: '航班延误怎么办？' }, { en: 'We track your flight in real time and adjust the pick-up to your actual arrival.', zh: '我们实时跟进航班，按实际抵达时间调整接机。' }],
+      [{ en: 'Can I add a bodyguard?', zh: '可以加保镖吗？' }, { en: 'Yes. Tell us when you book and we arrange it together.', zh: '可以，预约时告诉我们，一起安排。' }],
+    ],
+    meta: [{ en: 'KLIA Airport Transfer by Alphard | VVIP MSIA', zh: 'KLIA 机场 Alphard 接送 | VVIP MSIA' }, { en: 'Private Alphard with chauffeur from KLIA, KLIA2 and Subang to KLCC, Bukit Bintang and all of KL. Flight tracking, meet at arrivals.', zh: 'KLIA、KLIA2、梳邦机场到 KLCC、武吉免登和吉隆坡各区，Alphard 配司机私人接送。跟进航班，入境大厅接机。' }],
+    service: { en: 'KLIA airport transfer', zh: 'KLIA 机场接送' },
+  },
+  {
+    slug: 'bodyguard-driver-kl', img: '/images/sclass-rear.webp', picks: ['business', 'high-value', 'celebrity', 'city-alphard'],
+    chip: { en: 'Kuala Lumpur · Bodyguard cum driver', zh: '吉隆坡 · 保镖兼司机' },
+    h1: { en: 'Bodyguard cum driver in <em class=k>Kuala Lumpur</em>', zh: '<em class=k>吉隆坡</em>保镖兼司机' },
+    lead: { en: `One trained professional who drives your car and protects you for the day: ${RATE_BODYGUARD} for 8 hours. For business days, meetings, events and transactions across KL.`, zh: `一位受过训练的专业人员，帮你开车，也负责护卫，跟你一整天：${RATE_BODYGUARD} / 8 小时。适合吉隆坡的商务行程、会面、活动和交易。` },
+    facts: [[{ en: 'Rate', zh: '价格' }, { en: `${RATE_BODYGUARD} for 8 hours<small>Overtime ${RATE_OT}/hour</small>`, zh: `${RATE_BODYGUARD} / 8 小时<small>超时 ${RATE_OT} / 小时</small>` }], [{ en: 'Vehicle', zh: '车辆' }, { en: 'Your own car<small>Need a car too? Add an Alphard</small>', zh: '开你的车<small>没有车？可以加配 Alphard</small>' }], [{ en: 'Outstation', zh: '外地出差' }, { en: `+${RATE_OUT} per day`, zh: `每天加 ${RATE_OUT}` }], [{ en: 'How to book', zh: '怎么预约' }, UI.cityBook]],
+    body: [[{ en: 'Why one person for both', zh: '为什么一个人兼两职' }, { en: 'A bodyguard cum driver means no extra seat for a guard and no stranger behind the wheel. The same person plans the route, drives, waits at the door and walks you in. It suits business owners, executives and anyone carrying valuables.', zh: '保镖兼司机，车上不用多坐一个保安，开车的也不是陌生人。同一个人规划路线、开车、在门口等、陪你进场。适合老板、企业高层和随身带贵重物品的人。' }], [{ en: 'Where we work', zh: '服务范围' }, KL_AREAS]],
+    faq: [
+      [{ en: 'How much is a bodyguard driver in KL?', zh: '吉隆坡保镖兼司机多少钱？' }, { en: `${RATE_BODYGUARD} for 8 hours, car not included. Overtime is ${RATE_OT} per hour, and outstation trips add ${RATE_OUT} per day.`, zh: `${RATE_BODYGUARD} / 8 小时，不包车。超时 ${RATE_OT} / 小时，外地出差每天加 ${RATE_OUT}。` }],
+      [{ en: 'Do you provide the car?', zh: '你们有车吗？' }, { en: 'The bodyguard drives your car. If you need a car as well, add an Alphard with chauffeur.', zh: '保镖开你的车。如果你也需要车，可以加配 Alphard 和司机。' }],
+      [{ en: 'How early should I book?', zh: '要提前多久预约？' }, { en: 'Earlier is better, so we can plan the route. Send us the date and plan on WhatsApp and we confirm availability.', zh: '越早越好，我们可以先规划路线。在 WhatsApp 发日期和行程，我们确认人手。' }],
+    ],
+    meta: [{ en: `Bodyguard Driver KL ${RATE_BODYGUARD}/8h | VVIP MSIA`, zh: `吉隆坡保镖兼司机 ${RATE_BODYGUARD}/8小时 | VVIP MSIA` }, { en: `Bodyguard cum driver in Kuala Lumpur: ${RATE_BODYGUARD} for 8 hours, overtime ${RATE_OT}/hour. Drives your car and protects you all day.`, zh: `吉隆坡保镖兼司机：${RATE_BODYGUARD}/8小时，超时 ${RATE_OT}/小时。帮你开车，也全天护卫。` }],
+    service: { en: 'Bodyguard cum driver Kuala Lumpur', zh: '吉隆坡保镖兼司机' }, price: RATE_BODYGUARD, unit: '8 hours',
+  },
+  {
+    slug: 'kl-private-car-charter', img: '/images/alphard-thai-black.webp', picks: ['charter', 'cross-border', 'city-alphard', 'airport-transfers'],
+    chip: { en: 'Kuala Lumpur · Car charter & day tours', zh: '吉隆坡 · 包车与一日游' },
+    h1: { en: 'Private car charter and day tours from <em class=k>Kuala Lumpur</em>', zh: '<em class=k>吉隆坡</em>包车、一日游，去哪里都行' },
+    lead: { en: 'An Alphard with chauffeur for a KL city day tour, a Genting day trip, or a long trip to Malacca, Ipoh, Penang, Johor Bahru or Thailand. Chinese-speaking drivers, fuel and tolls included. One vehicle or a whole fleet.', zh: 'Alphard 配司机，吉隆坡市区一日游、云顶一日游，或长途去马六甲、怡保、槟城、新山、泰国。有中文司机，含油费和过路费。一辆车或整个车队都可以。' },
+    facts: [[{ en: 'Vehicle', zh: '车型' }, { en: 'Toyota Alphard, one or several', zh: 'Toyota Alphard，一辆或多辆' }], [{ en: 'Rate', zh: '价格' }, { en: 'Quoted per trip<small>Fuel and tolls included</small>', zh: '按行程报价<small>含油费和过路费</small>' }], [{ en: 'Driver', zh: '司机' }, { en: 'Chinese and English-speaking<small>Bodyguard on request</small>', zh: '中文、英文司机<small>可加配保镖</small>' }], [{ en: 'How to book', zh: '怎么预约' }, UI.cityBook]],
+    routes: { en: ['KL city day tour', 'Genting Highlands day trip', 'KL to Malacca', 'KL to Ipoh', 'KL to Penang', 'KL to Johor Bahru', 'KL to Thailand (cross-border)'], zh: ['吉隆坡市区一日游', '云顶高原一日游', '吉隆坡到马六甲', '吉隆坡到怡保', '吉隆坡到槟城', '吉隆坡到新山', '吉隆坡到泰国（跨境）'] },
+    body: [[{ en: 'What you get', zh: '你会得到什么' }, { en: 'Chauffeurs who know the long-distance routes, premium vehicles, and one booking for the whole group. Add a bodyguard, or link the trip with an airport transfer or a private jet.', zh: '熟悉长途路线的司机、高端车辆，整团一次预约。可以加配保镖，也可以和机场接送或私人飞机衔接。' }]],
+    faq: [
+      [{ en: 'How much is a private car from KL to Genting?', zh: '吉隆坡包车去云顶多少钱？' }, { en: 'Day trips and long-distance trips are quoted by route and hours, with fuel and tolls included. Send us the pick-up point, date and number of passengers on WhatsApp.', zh: '一日游和长途按路线和时间报价，已含油费和过路费。在 WhatsApp 发上车地点、日期和人数给我们。' }],
+      [{ en: 'Do you do KL day tours with a Chinese-speaking driver?', zh: '有吉隆坡一日游中文司机吗？' }, { en: 'Yes. City day tours and Genting day trips with a Chinese-speaking driver. Tell us the places you want to visit.', zh: '有。市区一日游、云顶一日游都可以安排中文司机，告诉我们想去的地方就好。' }],
+      [{ en: 'Can you take a group in several cars?', zh: '人多可以分几辆车吗？' }, { en: 'Yes. We coordinate several vehicles under one booking.', zh: '可以，几辆车一次预约，我们统一协调。' }],
+      [{ en: 'Can you drive to Thailand?', zh: '可以开去泰国吗？' }, { en: 'Yes. Cross-border trips to Thailand are available, with our Thailand one-stop service on the other side.', zh: '可以。跨境去泰国，到了那边还可以配合我们的泰国一站式服务。' }],
+    ],
+    meta: [{ en: 'KL Car Charter & Day Tours | VVIP MSIA', zh: '吉隆坡包车一日游、云顶 | VVIP MSIA' }, { en: 'Alphard with chauffeur for KL day tours, Genting day trips and trips to Malacca, Penang, JB and Thailand. Chinese-speaking drivers, fuel and tolls included.', zh: 'Alphard 配司机，吉隆坡一日游、云顶一日游，也去马六甲、槟城、新山、泰国。有中文司机，含油费过路费。' }],
+    service: { en: 'KL car charter and day tours', zh: '吉隆坡包车与一日游' },
+  },
+  {
+    slug: 'event-security-kl', img: '/images/team-four.webp', picks: ['events', 'celebrity', 'charter', 'business'],
+    chip: { en: 'Kuala Lumpur · Event security', zh: '吉隆坡 · 活动安保' },
+    h1: { en: 'Event and wedding security in <em class=k>Kuala Lumpur</em>', zh: '<em class=k>吉隆坡</em>活动与婚礼安保' },
+    lead: { en: 'Security team, VIP arrivals and guest transport for corporate events, launches, weddings and private parties in KL. One contact person for the whole day.', zh: '吉隆坡的企业活动、发布会、婚礼和私人派对，安保团队、贵宾进场和宾客接送一起安排。全天只要对一个联络人。' },
+    facts: [[{ en: 'Team', zh: '团队' }, { en: 'Security team sized to your event', zh: '按活动规模安排安保人数' }], [{ en: 'Rate', zh: '价格' }, { en: 'Quote on request', zh: '按需求报价' }], [{ en: 'Add-on', zh: '加配' }, { en: 'Fleet for guest transfers', zh: '车队负责宾客接送' }], [{ en: 'How to book', zh: '怎么预约' }, UI.cityBook]],
+    body: [[{ en: 'What we cover', zh: '我们负责什么' }, { en: 'Escorting VIPs on arrival, during the event and on departure, a discreet security presence, watching the surroundings, managing crowd movement and keeping out uninvited guests. Guest details and movements stay confidential.', zh: '贵宾进场、活动期间和离场全程护送，低调的安保在场，观察周边环境，疏导人流，挡住不请自来的人。宾客资料和行踪严格保密。' }]],
+    faq: [
+      [{ en: 'How many bodyguards does an event need?', zh: '一场活动要几个保镖？' }, { en: 'It depends on the guest count, the venue and the VIPs attending. Tell us the event and we propose a team size.', zh: '看宾客人数、场地和出席的贵宾。告诉我们活动详情，我们建议人数。' }],
+      [{ en: 'Do you do wedding security?', zh: '婚礼也有安保吗？' }, { en: 'Yes. Weddings and private celebrations, including guest transport.', zh: '有。婚礼和私人庆典都可以，宾客接送也能一起安排。' }],
+      [{ en: 'How much is event security in KL?', zh: '吉隆坡活动安保多少钱？' }, { en: 'Event security is quoted on request, by team size and hours.', zh: '活动安保按人数和时数报价。' }],
+    ],
+    meta: [{ en: 'Event & Wedding Security KL | VVIP MSIA', zh: '吉隆坡活动与婚礼安保 | VVIP MSIA' }, { en: 'Security team, VIP arrivals and guest transport for corporate events, launches and weddings in Kuala Lumpur. One contact for the day.', zh: '吉隆坡企业活动、发布会、婚礼的安保团队、贵宾进场和宾客接送。全天一个联络人。' }],
+    service: { en: 'Event security Kuala Lumpur', zh: '吉隆坡活动安保' },
+  },
+  {
+    slug: 'transaction-escort-kl', img: '/images/alphard-black-close.webp', picks: ['high-value', 'business', 'city-alphard', 'celebrity'],
+    chip: { en: 'Kuala Lumpur · Transaction escort', zh: '吉隆坡 · 交易护送' },
+    h1: { en: 'Watch, jewellery and cash escort in <em class=k>Kuala Lumpur</em>', zh: '<em class=k>吉隆坡</em>名表、珠宝、现金交易护送' },
+    lead: { en: `A bodyguard escort for luxury watch deals, jewellery and cash transactions in KL, from collection to final destination. From ${RATE_BODYGUARD} for 8 hours.`, zh: `吉隆坡名表交易、珠宝和现金交易，从取件到送达全程保镖护送。${RATE_BODYGUARD} / 8 小时起。` },
+    facts: [[{ en: 'Rate', zh: '价格' }, { en: `${RATE_BODYGUARD} for 8 hours<small>Overtime ${RATE_OT}/hour</small>`, zh: `${RATE_BODYGUARD} / 8 小时<small>超时 ${RATE_OT} / 小时</small>` }], [{ en: 'Vehicle', zh: '车辆' }, { en: 'Low-profile car on request', zh: '可要求低调车型' }], [{ en: 'Planning', zh: '规划' }, { en: 'Route planned before the day', zh: '当天之前先规划路线' }], [{ en: 'How to book', zh: '怎么预约' }, UI.cityBook]],
+    body: [[{ en: 'How it works', zh: '怎么安排' }, { en: 'We plan the route before the day, the bodyguard escorts you to and from the meeting, and the chauffeur and vehicle stay on site the whole time. Everything about the deal stays confidential.', zh: '当天之前先规划路线，保镖陪你来回交易地点，司机和车子全程在现场待命。交易的一切都严格保密。' }], [{ en: 'Where we work', zh: '服务范围' }, KL_AREAS]],
+    faq: [
+      [{ en: 'Can I hire a bodyguard for a watch deal in KL?', zh: '吉隆坡名表交易可以请保镖吗？' }, { en: `Yes. A bodyguard escort is ${RATE_BODYGUARD} for 8 hours, with the route planned in advance.`, zh: `可以。保镖护送 ${RATE_BODYGUARD} / 8 小时，路线提前规划好。` }],
+      [{ en: 'Do you escort cash?', zh: '现金交易也护送吗？' }, { en: 'Yes, cash-related transactions from collection to final destination.', zh: '护送。现金相关的交易，从取件到送达都可以。' }],
+      [{ en: 'Will anyone know about the deal?', zh: '交易内容会外传吗？' }, { en: 'No. Client details, movements and transactions are kept strictly confidential.', zh: '不会。客户资料、行踪和交易内容都严格保密。' }],
+    ],
+    meta: [{ en: 'Watch & Cash Escort KL | VVIP MSIA', zh: '吉隆坡名表、现金交易护送 | VVIP MSIA' }, { en: `Bodyguard escort for watch, jewellery and cash transactions in Kuala Lumpur. ${RATE_BODYGUARD}/8h, route planned in advance.`, zh: `吉隆坡名表、珠宝、现金交易保镖护送。${RATE_BODYGUARD}/8小时，路线提前规划。` }],
+    service: { en: 'Transaction escort Kuala Lumpur', zh: '吉隆坡交易护送' }, price: RATE_BODYGUARD, unit: '8 hours',
+  },
+];
+const guideLabel = (g) => L(g.service);
+
+function renderGuide(g) {
+  const box = $('[data-guide]');
+  if (!box || !g) return;
+  const posters = g.picks.map(bySlug).filter(Boolean);
+  const kl = CITIES.find((x) => x.key === 'kl');
+  box.innerHTML = `
+  <article class="wrap case city guide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${U('/')}">${ic('arrow-left')} ${L(UI.home)}</a><span class="sep" aria-hidden="true"></span><a href="${U(`/${kl.slug}/`)}">${L(kl.name)}</a><span class="sep" aria-hidden="true"></span><span aria-current="page">${guideLabel(g)}</span></nav>
+    <div class="city-head">
+      <div>
+        <h2 class="chip-label rv">${L(g.chip)}</h2>
+        <h1 class="h1 rv" style="--i:1">${L(g.h1)}</h1>
+        <p class="lead rv" style="--i:2">${L(g.lead)}</p>
+        <div class="btn-row rv" style="--i:3;margin-top:28px">
+          <a class="btn" href="${SITE.waLink}" target="_blank" rel="noopener">${ic('message')} ${L(UI.ctaBtn)}</a>
+          <a class="btn btn-ghost" href="${U('/contact/?p=custom')}">${L(UI.enquire)}</a>
+        </div>
+      </div>
+      <figure class="photo rv city-photo" style="--i:2"><img src="${g.img}" width="1200" height="900" alt="${esc(guideLabel(g))}" decoding="async"></figure>
+    </div>
+    <dl class="specs city-facts rv">${g.facts.map(([k, v]) => `<div><dt>${L(k)}</dt><dd>${L(v)}</dd></div>`).join('')}</dl>
+    ${g.table ? `<section class="case-block rv"><h2>${L({ en: 'Price by hours', zh: '按时数价格' })}</h2>
+      <table class="price-table"><thead><tr>${L(g.table.head).map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${g.table.rows.map(([a, b]) => `<tr><td>${L(a)}</td><td>${L(b)}</td></tr>`).join('')}</tbody></table>
+      <p class="body" style="margin-top:14px">${L(g.table.note)}</p></section>` : ''}
+    ${g.routes ? `<section class="case-block rv"><h2>${L({ en: 'Popular routes', zh: '常见路线' })}</h2><ul class="checks">${L(g.routes).map((r) => `<li>${ic('check')}<span>${r}</span></li>`).join('')}</ul></section>` : ''}
+    ${g.body.map(([h, t]) => `<section class="case-block rv"><h2>${L(h)}</h2><p class="body">${L(t)}</p></section>`).join('')}
+    <section class="section" style="padding-bottom:0">
+      <h2 class="chip-label rv" style="margin-bottom:28px">${L(UI.cityScen)}</h2>
+      <div class="poster-grid">${posters.map((p, i) => posterHTML(p, { cap: true, rv: true, i })).join('')}</div>
+    </section>
+    <section class="section faq-grid" style="padding-bottom:0">
+      <div class="rv"><h2 class="chip-label">${L(UI.cityQ)}</h2></div>
+      <div class="acc rv" style="--i:1">${faqHTML(g.faq, 'gfaq')}</div>
+    </section>
+    <nav class="section city-links" aria-label="${esc(L(KL_MORE))}">
+      <h2 class="chip-label rv" style="margin-bottom:20px">${L(KL_MORE)}</h2>
+      <ul class="city-list rv">${[...GUIDES.filter((x) => x !== g).map((x) => [U(`/${x.slug}/`), guideLabel(x)]), [U(`/${kl.slug}/`), L(kl.linkLabel)]].map(([h, t]) => `<li><a href="${h}">${t} ${ic('arrow-up-right')}</a></li>`).join('')}</ul>
+    </nav>
+  </article>`;
+  zhWrap(box);
+}
+const KL_MORE = { en: 'More in Kuala Lumpur', zh: '吉隆坡其他服务' };
+
+/* =========================================================================
    CITY PAGE
    ========================================================================= */
 function cityFaq(c) {
@@ -2510,6 +2671,10 @@ function renderCity(c) {
       <div class="rv"><h2 class="chip-label">${L(UI.cityQ)}</h2></div>
       <div class="acc rv" style="--i:1">${faqHTML(cityFaq(c), 'cfaq')}</div>
     </section>
+    ${c.key === 'kl' ? `<nav class="section city-links" aria-label="${esc(L(KL_MORE))}">
+      <h2 class="chip-label rv" style="margin-bottom:20px">${L(KL_MORE)}</h2>
+      <ul class="city-list rv">${GUIDES.map((x) => `<li><a href="${U(`/${x.slug}/`)}">${guideLabel(x)} ${ic('arrow-up-right')}</a></li>`).join('')}</ul>
+    </nav>` : ''}
     <nav class="section city-links" aria-label="${esc(L(UI.cityOther))}">
       <h2 class="chip-label rv" style="margin-bottom:20px">${L(UI.cityOther)}</h2>
       <ul class="city-list rv">${CITIES.filter((x) => x !== c).map((x) => `<li><a href="${U(`/${x.slug}/`)}">${L(x.linkLabel)} ${ic('arrow-up-right')}</a></li>`).join('')}</ul>
@@ -2538,6 +2703,8 @@ function metaFor(r) {
       { en: 'Tell us the service, date and place. We reply on WhatsApp with a plan and price.', zh: '告诉我们服务、日期和地点，我们在 WhatsApp 回复方案和价格。' }],
     'not-found': [{ en: `Page not found | ${nm}`, zh: `找不到页面 | ${nm}` }, { en: 'This page does not exist.', zh: '这一页不存在。' }],
   };
+  const gd = r.page === 'guide' ? GUIDES.find((x) => x.slug === r.slug) : null;
+  if (gd) return gd.meta.map(L);
   if (p) {
     const rate = L(p.setup)[1];
     const rv = rate ? rate[1].replace(/<small>|<br>/g, lang === 'zh' ? '，' : ', ').replace(/<[^>]+>/g, '') : '';
@@ -2573,15 +2740,18 @@ function applyMeta() {
   setMeta('link[hreflang="x-default"]', 'href', en, { tag: 'link', attrs: { rel: 'alternate', hreflang: 'x-default' } });
   const crumbs = [[L(UI.home), BASE + U('/')]];
   if (route.page === 'project') crumbs.push([L({ en: 'Scenarios', zh: '服务场景' }), BASE + U(`/${WORK}/`)], [L(bySlug(route.slug).title), self]);
+  else if (route.page === 'guide') { const kl = CITIES.find((x) => x.key === 'kl'); crumbs.push([L(kl.name), BASE + U(`/${kl.slug}/`)], [guideLabel(GUIDES.find((x) => x.slug === route.slug)), self]); }
   else if (route.page === 'city') crumbs.push([L(UI.areas), BASE + U('/#coverage')], [L(CITIES.find((x) => x.slug === route.slug).name), self]);
   else if (route.page !== 'home') crumbs.push([title.split(' | ')[0], self]);
   const graph = [];
   if (crumbs.length > 1) graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
-  const faqList = route.page === 'services' ? FAQ : route.page === 'city' ? cityFaq(CITIES.find((x) => x.slug === route.slug)) : null;
+  const faqList = route.page === 'services' ? FAQ : route.page === 'city' ? cityFaq(CITIES.find((x) => x.slug === route.slug)) : route.page === 'guide' ? GUIDES.find((x) => x.slug === route.slug).faq : null;
   if (faqList) graph.push({ '@type': 'FAQPage', mainEntity: faqList.map(([q, a]) => ({ '@type': 'Question', name: L(q), acceptedAnswer: { '@type': 'Answer', text: L(a) } })) });
   if (route.page === 'services' || route.page === 'home') graph.push(...SERVICES.map((sv) => ({ '@type': 'Service', name: L(sv.name), description: L(sv.line), provider: { '@id': BASE + '/#org' }, areaServed: CITIES.map((x) => x.name.en),
     ...(sv.id === 'bodyguard' ? { offers: { '@type': 'Offer', price: RATE_BODYGUARD.replace(/\D/g, ''), priceCurrency: 'MYR', description: '8 hours' } } : {}) })));
   if (route.page === 'city') { const c = CITIES.find((x) => x.slug === route.slug); graph.push({ '@type': 'Service', name: L(c.linkLabel), serviceType: 'Bodyguard and chauffeur service', provider: { '@id': BASE + '/#org' }, areaServed: { '@type': 'City', name: c.name.en } }); }
+  if (route.page === 'guide') { const gd = GUIDES.find((x) => x.slug === route.slug); graph.push({ '@type': 'Service', name: L(gd.service), description: L(gd.meta[1]), provider: { '@id': BASE + '/#org' }, areaServed: { '@type': 'City', name: 'Kuala Lumpur' },
+    ...(gd.price ? { offers: { '@type': 'Offer', price: gd.price.replace(/\D/g, ''), priceCurrency: 'MYR', description: gd.unit } } : {}) }); }
   let ld = document.getElementById('ld-page');
   if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ld-page'; document.head.appendChild(ld); }
   ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
@@ -2600,6 +2770,8 @@ function parsePath(pathname) {
   if (m && m[1] === WORK && bySlug(m[2])) return { page: 'project', slug: m[2], path: `/${WORK}/${m[2]}/` };
   const c = CITIES.find((x) => '/' + x.slug === p);
   if (c) return { page: 'city', slug: c.slug, path: `/${c.slug}/` };
+  const gd = GUIDES.find((x) => '/' + x.slug === p);
+  if (gd) return { page: 'guide', slug: gd.slug, path: `/${gd.slug}/` };
   return { page: 'not-found', path: null };
 }
 const route = parsePath(location.pathname);
@@ -2613,6 +2785,7 @@ function showRoute() {
   if (pg) { pg.classList.add('is-entering'); void pg.offsetWidth; requestAnimationFrame(() => { pg.classList.remove('is-entering'); pg.classList.add('is-entered'); }); }
   if (route.page === 'project') renderProject(bySlug(route.slug));
   if (route.page === 'city') renderCity(CITIES.find((c) => c.slug === route.slug));
+  if (route.page === 'guide') renderGuide(GUIDES.find((x) => x.slug === route.slug));
   applyMeta();
   setNav(route.page);
   observeReveals(pages[route.page] || document);

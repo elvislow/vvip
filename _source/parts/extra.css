@@ -393,3 +393,11 @@ html[lang^="zh"] body { line-break: strict; }
 @media (max-width: 760px) {
   .hero-bg::after { background: linear-gradient(to top, var(--paper) 22%, rgba(11, 17, 25, .88) 48%, rgba(11, 17, 25, .78) 70%, rgba(11, 17, 25, .7)); }
 }
+
+/* KL service pages */
+.price-table { width: 100%; max-width: 520px; border-collapse: collapse; margin-top: 18px; font-size: 16px; }
+.price-table th, .price-table td { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.price-table th { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); font-weight: 600; border-bottom-color: var(--line-strong); }
+.price-table td:last-child, .price-table th:last-child { text-align: right; font-family: var(--font-display); color: var(--steel-hi); }
+.guide .checks { margin-top: 18px; }
+.city-facts dd small { display: block; margin-top: 6px; font-size: .78em; font-weight: 400; line-height: 1.5; color: var(--steel); }

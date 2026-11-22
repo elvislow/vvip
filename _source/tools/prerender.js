@@ -21,7 +21,8 @@ const server = http.createServer((req, res) => {
 
 const SCEN = ['business', 'celebrity', 'high-value', 'events', 'cross-border', 'airport-transfers', 'city-alphard', 'charter', 'private-jet'];
 const CITY = ['bodyguard-kuala-lumpur', 'bodyguard-johor-bahru', 'bodyguard-batu-pahat', 'bodyguard-penang', 'bodyguard-thailand'];
-const ROUTES = ['/', '/services/', '/scenarios/', '/contact/', ...SCEN.map((s) => `/scenarios/${s}/`), ...CITY.map((c) => `/${c}/`)];
+const GUIDE = ['chauffeur-service-kl', 'klia-airport-transfer', 'bodyguard-driver-kl', 'kl-private-car-charter', 'event-security-kl', 'transaction-escort-kl'];
+const ROUTES = ['/', '/services/', '/scenarios/', '/contact/', ...SCEN.map((s) => `/scenarios/${s}/`), ...CITY.map((c) => `/${c}/`), ...GUIDE.map((g) => `/${g}/`)];
 
 (async () => {
   await new Promise((r) => server.listen(8799, r));
@@ -69,7 +70,7 @@ const ROUTES = ['/', '/services/', '/scenarios/', '/contact/', ...SCEN.map((s) =
   const urls = ROUTES.map((r) => {
     const en = BASE + r, zh = BASE + '/zh' + r;
     const alt = `<xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="${zh}"/><xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>`;
-    const pri = r === '/' ? '1.0' : r.startsWith('/bodyguard-') || r === '/services/' ? '0.9' : '0.7';
+    const pri = r === '/' ? '1.0' : r.startsWith('/bodyguard-') || GUIDE.includes(r.replace(/\//g, '')) || r === '/services/' ? '0.9' : '0.7';
     return [en, zh].map((loc) => `  <url><loc>${loc}</loc><lastmod>${today}</lastmod><priority>${pri}</priority>${alt}</url>`).join('\n');
   }).join('\n');
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
