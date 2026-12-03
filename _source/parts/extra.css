@@ -401,3 +401,80 @@ html[lang^="zh"] body { line-break: strict; }
 .price-table td:last-child, .price-table th:last-child { text-align: right; font-family: var(--font-display); color: var(--steel-hi); }
 .guide .checks { margin-top: 18px; }
 .city-facts dd small { display: block; margin-top: 6px; font-size: .78em; font-weight: 400; line-height: 1.5; color: var(--steel); }
+
+/* On-the-road service gallery */
+.road-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.road-nav { display: none; gap: 8px; }
+.road-nav .btn {
+  width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  padding: 0;
+}
+.road-nav [aria-disabled="true"] { opacity: .45; cursor: default; }
+.road-rail {
+  --road-gap: clamp(12px, 2vw, 24px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--road-gap);
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+}
+.road-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-2);
+}
+.road-card:focus-visible { outline-offset: 2px; }
+.road-photo { aspect-ratio: 16 / 10; overflow: hidden; }
+.road-photo img { width: 100%; height: 100%; object-fit: cover; }
+.road-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 8px 12px;
+  padding: clamp(14px, 2vw, 24px);
+  overflow-wrap: anywhere;
+}
+.road-caption .h3 { font-size: clamp(19px, 1.8vw, 27px); line-height: 1.25; }
+.road-caption .ic { color: var(--steel-hi); }
+.road-caption .body { grid-column: 1 / -1; }
+.road-protection { margin-top: 20px; }
+.road-protection .link { margin: 8px 0 0; }
+.airport-path { margin-top: 20px; }
+.airport-path .link { margin-top: 12px; }
+.airport-booking .btn-row { margin-top: 16px; }
+.airport-booking .btn { max-width: 100%; white-space: normal; text-align: start; }
+@media (max-width: 1023px) {
+  .js .road-nav { display: flex; }
+  .road-rail {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - var(--road-gap)) / 2);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4px;
+    padding-bottom: 12px;
+  }
+  .road-rail > li { scroll-snap-align: start; min-width: 0; }
+  .road-rail > li:last-child { scroll-snap-align: end; }
+}
+@media (max-width: 560px) {
+  .road-rail { grid-auto-columns: 100%; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .road-photo img { transition: transform 440ms var(--ease-out); }
+  .road-card:hover img { transform: scale(1.045); }
+}

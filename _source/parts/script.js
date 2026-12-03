@@ -19,6 +19,7 @@ const RATE_ALPHARD = 'RM110';
 const RATE_ALPHARD_NIGHT = 'RM130';
 
 const WORK = 'scenarios';
+const KLIA_TRANSFER = '/klia-airport-transfer/';
 
 /* Service area, worded the same everywhere */
 const AREAS = { en: 'KL, JB, Batu Pahat, Penang, Thailand<small>Other places: ask us first</small>', zh: '吉隆坡、新山、峇株巴辖、槟城、泰国<small>其他地区请先问我们</small>' };
@@ -253,7 +254,7 @@ const UI = {
   cityLead: { en: (c) => `Bodyguard cum driver, Alphard chauffeur, team charter and private jet arrangements in ${c}. Tell us the date and plan on WhatsApp and we put the team together.`, zh: (c) => `${c}的保镖兼司机、Alphard 司机、团队包车和私人飞机安排。在 WhatsApp 告诉我们日期和行程，我们帮你配好团队。` },
   cityFacts: { en: ['Services', 'Rates', 'Airports', 'How to book'], zh: ['服务', '价格', '机场', '怎么预约'] },
   cityServices: { en: 'Bodyguard cum driver · Alphard chauffeur · Long-distance and team charter · Private jet', zh: '保镖兼司机 · Alphard 司机 · 长途与团队包车 · 私人飞机' },
-  cityBook: { en: '<span class=nw>WhatsApp 014-524 3477</span> with the service, date and place', zh: '<span class=nw>WhatsApp 014-524 3477</span>，说明服务、日期和地点' },
+  cityBook: { en: `WhatsApp <span class=nw>${SITE.waDisplay}</span> with the service, date and place`, zh: `WhatsApp <span class=nw>${SITE.waDisplay}</span>，说明服务、日期和地点` },
   cityArrange: { en: (c) => `What we arrange in ${c}`, zh: (c) => `我们在${c}安排什么` },
   cityScen: { en: 'Common requests', zh: '常见需求' },
   cityQ: { en: 'Questions', zh: '常见问题' },
@@ -433,7 +434,11 @@ function renderProject(p) {
         <h1 class="h1 rv" style="--i:1">${L(p.title)}</h1>
         <p class="lead rv" style="--i:2">${L(p.summary)}</p>
         <section class="case-block rv"><h2>${L(UI.arrange)}</h2><ul class="deliv">${L(p.arrange).map((d) => `<li>${ic('check')}<span>${d}</span></li>`).join('')}</ul></section>
-        <section class="case-block rv"><h2>${L(UI.setup)}</h2><dl class="specs">${L(p.setup).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
+        <section class="case-block rv"><h2>${L(UI.setup)}</h2><dl class="specs">${L(p.setup).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>${p.slug === 'airport-transfers' ? `
+        <div class="airport-path rv">
+          <p class="body">${L({ en: 'Travelling between the airport and Kuala Lumpur? See routes from KLIA, KLIA2 and Subang and request a trip quote.', zh: '要往返机场和吉隆坡？查看 KLIA、KLIA2 和梳邦机场的常见路线，按趟询价。' })}</p>
+          <a class="link" href="${U(KLIA_TRANSFER)}"><span>${L({ en: 'KLIA airport transfer routes & prices', zh: '查看吉隆坡机场接送路线与报价' })}</span> ${ic('arrow-up-right')}</a>
+        </div>` : ''}
         <div class="btn-row rv" style="margin-top:44px">
           <a class="btn" href="${U(`/contact/?p=like:${p.slug}`)}">${L(UI.enquire)} ${ic('arrow-right', 'ic-go')}</a>
           <a class="btn btn-ghost" href="${SITE.waLink}" target="_blank" rel="noopener">${ic('message')} WhatsApp</a>
@@ -496,7 +501,7 @@ const GUIDES = [
       [{ en: 'What if my flight is delayed?', zh: '航班延误怎么办？' }, { en: 'We track your flight in real time and adjust the pick-up to your actual arrival.', zh: '我们实时跟进航班，按实际抵达时间调整接机。' }],
       [{ en: 'Can I add a bodyguard?', zh: '可以加保镖吗？' }, { en: 'Yes. Tell us when you book and we arrange it together.', zh: '可以，预约时告诉我们，一起安排。' }],
     ],
-    meta: [{ en: 'KLIA Airport Transfer by Alphard | VVIP MSIA', zh: 'KLIA 机场 Alphard 接送 | VVIP MSIA' }, { en: 'Private Alphard with chauffeur from KLIA, KLIA2 and Subang to KLCC, Bukit Bintang and all of KL. Flight tracking, meet at arrivals.', zh: 'KLIA、KLIA2、梳邦机场到 KLCC、武吉免登和吉隆坡各区，Alphard 配司机私人接送。跟进航班，入境大厅接机。' }],
+    meta: [{ en: 'KLIA & KLIA2 Airport Transfer by Alphard | VVIP MSIA', zh: '吉隆坡机场接送｜KLIA／KLIA2 Alphard 专车｜VVIP MSIA' }, { en: 'Book private Alphard transfers between KLIA, KLIA2 or Subang and Kuala Lumpur. Flight tracking and arrivals pickup. Get a per-trip quote on WhatsApp.', zh: '吉隆坡 Alphard 专车接送，往返 KLIA、KLIA2、梳邦机场与 KLCC、武吉免登等地。跟进航班，入境大厅接机。WhatsApp 按趟询价。' }],
     service: { en: 'KLIA airport transfer', zh: 'KLIA 机场接送' },
   },
   {
@@ -564,6 +569,20 @@ const GUIDES = [
 ];
 const guideLabel = (g) => L(g.service);
 
+function airportBookingHTML() {
+  const message = L({
+    en: 'Hi VVIP, I would like a quote for an airport transfer.\nDate: \nAirport / terminal: \nFlight number: \nPickup and drop-off addresses: \nPassengers and luggage: ',
+    zh: '你好 VVIP，我想询问机场接送报价。\n日期：\n机场／航站楼：\n航班号：\n上车和下车地址：\n乘客人数和行李件数：',
+  });
+  return `<section class="case-block airport-booking rv">
+    <h2>${L({ en: 'Get a quote for your airport transfer', zh: '询问机场接送报价' })}</h2>
+    <p class="body">${L({ en: 'Tell us your travel date, flight, pickup and drop-off addresses, passenger count and luggage. Fuel and tolls are included in the trip quote.', zh: '请告诉我们日期、航班、上车和下车地址、人数及行李件数。每趟报价含油费和过路费。' })}</p>
+    <div class="btn-row">
+      <a class="btn" href="https://wa.me/${SITE.wa}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">${ic('message')} <span>${L({ en: 'Get an airport transfer quote on WhatsApp', zh: 'WhatsApp 询问机场接送报价' })}</span></a>
+    </div>
+  </section>`;
+}
+
 function renderGuide(g) {
   const box = $('[data-guide]');
   if (!box || !g) return;
@@ -588,7 +607,7 @@ function renderGuide(g) {
     ${g.table ? `<section class="case-block rv"><h2>${L({ en: 'Price by hours', zh: '按时数价格' })}</h2>
       <table class="price-table"><thead><tr>${L(g.table.head).map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${g.table.rows.map(([a, b]) => `<tr><td>${L(a)}</td><td>${L(b)}</td></tr>`).join('')}</tbody></table>
       <p class="body" style="margin-top:14px">${L(g.table.note)}</p></section>` : ''}
-    ${g.routes ? `<section class="case-block rv"><h2>${L({ en: 'Popular routes', zh: '常见路线' })}</h2><ul class="checks">${L(g.routes).map((r) => `<li>${ic('check')}<span>${r}</span></li>`).join('')}</ul></section>` : ''}
+    ${g.routes ? `<section class="case-block rv"><h2>${L(g.slug === 'klia-airport-transfer' ? { en: 'Popular KLIA & KLIA2 airport transfer routes', zh: 'KLIA／KLIA2 接送常见路线' } : { en: 'Popular routes', zh: '常见路线' })}</h2><ul class="checks">${L(g.routes).map((r) => `<li>${ic('check')}<span>${r}</span></li>`).join('')}</ul></section>` : ''}${g.slug === 'klia-airport-transfer' ? `\n    ${airportBookingHTML()}` : ''}
     ${g.body.map(([h, t]) => `<section class="case-block rv"><h2>${L(h)}</h2><p class="body">${L(t)}</p></section>`).join('')}
     <section class="section" style="padding-bottom:0">
       <h2 class="chip-label rv" style="margin-bottom:28px">${L(UI.cityScen)}</h2>
@@ -801,6 +820,31 @@ function observeReveals(root) {
   const items = $$('.rv:not(.in)', root);
   if (!io || reduced()) { items.forEach((el) => el.classList.add('in')); return; }
   requestAnimationFrame(() => items.forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight * 0.96) el.classList.add('in'); else io.observe(el); }));
+}
+
+function initRoadGallery() {
+  const rail = $('#road-gallery');
+  const controls = $('[data-road-nav]');
+  if (!rail || !controls) return;
+  const [previous, next] = $$('[data-road-step]', controls);
+  controls.setAttribute('aria-label', L({ en: 'Photo gallery controls', zh: '实景相册控制' }));
+  previous.setAttribute('aria-label', L({ en: 'Previous photo', zh: '上一张照片' }));
+  next.setAttribute('aria-label', L({ en: 'Next photo', zh: '下一张照片' }));
+
+  function syncControls() {
+    previous.setAttribute('aria-disabled', String(rail.scrollLeft <= 1));
+    next.setAttribute('aria-disabled', String(rail.scrollWidth - rail.clientWidth - rail.scrollLeft <= 1));
+  }
+  controls.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-road-step]');
+    if (!button || button.getAttribute('aria-disabled') === 'true') return;
+    const [first, second] = rail.children;
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    rail.scrollBy({ left: step * Number(button.dataset.roadStep), behavior: reduced() ? 'instant' : 'smooth' });
+  });
+  rail.addEventListener('scroll', syncControls, { passive: true });
+  window.addEventListener('resize', syncControls);
+  syncControls();
 }
 let revealTimer;
 window.addEventListener('scroll', () => {
@@ -1158,6 +1202,7 @@ applyWork();
 onScroll();
 showRoute();
 localiseLinks();
+initRoadGallery();
 </script>
 </body>
 </html>

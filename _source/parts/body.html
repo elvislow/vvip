@@ -92,22 +92,55 @@
     </div>
   </div>
 
-  <div class="section wrap feature">
-    <figure class="photo rv">
-      <img src="/images/fleet-kl.webp" width="1280" height="1088" loading="lazy" decoding="async" alt="VVIP fleet of Toyota Vellfire, Alphard and Mercedes-Maybach parked in a row in Kuala Lumpur" style="object-position:50% 70%">
-    </figure>
-    <div class="feature-copy rv" style="--i:1">
-      <h2 class="chip-label is-sm" data-zh="专属司机">On the road</h2>
-      <p class="h2" data-zh="一个司机，也是<em class=k>一个保镖</em>。">One driver who is also <em class=k>your bodyguard</em>.</p>
-      <p class="body" data-zh="保镖兼司机：同一个人负责开车和护卫，适合商务行程、私人行程和需要低调的场合。">Bodyguard cum driver: one person drives and protects, for business trips, private itineraries and occasions that need to stay low‑key.</p>
-      <a class="link" href="/services/#svc-bodyguard"><span data-zh="看价格">See the rate</span> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+  <section class="section wrap road-showcase" aria-labelledby="road-heading">
+    <div class="road-heading rv">
+      <h2 class="chip-label" id="road-heading" data-zh="出行服务实景">On the road</h2>
+      <div class="road-nav" data-road-nav role="group" aria-label="Photo gallery controls">
+        <button class="btn btn-sm btn-ghost" type="button" data-road-step="-1" aria-controls="road-gallery" aria-disabled="true" aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+        <button class="btn btn-sm btn-ghost" type="button" data-road-step="1" aria-controls="road-gallery" aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      </div>
     </div>
-  </div>
+    <ul class="road-rail rv" id="road-gallery">
+      <li>
+        <a class="road-card" href="/klia-airport-transfer/">
+          <div class="road-photo"><img src="/images/alphard-seats.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="" style="object-position:50% 48%"></div>
+          <div class="road-caption">
+            <span class="h3" data-zh="KLIA／KLIA2 机场接送">KLIA &amp; KLIA2 airport transfers</span>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            <span class="body" data-zh="Alphard 配司机，按趟报价。">Alphard with chauffeur. Quoted per trip.</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="road-card" href="/chauffeur-service-kl/">
+          <div class="road-photo"><img src="/images/fleet-kl.webp" width="1280" height="1088" loading="lazy" decoding="async" alt="" style="object-position:50% 70%"></div>
+          <div class="road-caption">
+            <span class="h3" data-zh="吉隆坡 Alphard 市区包车">Alphard chauffeur in Kuala Lumpur</span>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            <span class="body" data-zh="按小时预约，适合会议和市区多站行程。">Book by the hour for meetings and trips with multiple stops.</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="road-card" href="/scenarios/cross-border/">
+          <div class="road-photo"><img src="/images/alphard-thai-black.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="" style="object-position:50% 70%"></div>
+          <div class="road-caption">
+            <span class="h3" data-zh="马来西亚与泰国跨境包车">Malaysia–Thailand cross-border charter</span>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            <span class="body" data-zh="可安排跨境用车和护卫，按行程报价。">Cross-border transport and protection, quoted by itinerary.</span>
+          </div>
+        </a>
+      </li>
+    </ul>
+    <p class="body road-protection rv">
+      <span data-zh="商务行程或私人出行，也可安排同一人负责开车和护卫。">For business or private travel, one professional can drive your car and provide protection.</span>
+      <a class="link" href="/bodyguard-driver-kl/"><span data-zh="吉隆坡保镖兼司机">Bodyguard cum driver in KL</span> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    </p>
+  </section>
 
   <div class="section wrap">
     <div class="svc-head rv">
       <h2 class="chip-label" data-zh="服务与价格">Services</h2>
-      <p data-zh="四项服务，按需求配置。">Four services, set up around what you need.</p>
     </div>
     <div class="svc-rows rv" data-home-services></div>
   </div>
