@@ -41,9 +41,9 @@
 <!-- HOME -->
 <section class="page" data-page="home" data-title="VVIP Malaysia Team Services | Bodyguard, Chauffeur & Private Jet" data-title-zh="VVIP 马来西亚精英团队服务 | 保镖、司机、私人飞机" aria-label="Home">
 
-  <div class="hero-band hero-band--split">
-    <div class="hero-threads" aria-hidden="true" data-threads></div>
-    <div class="wrap hero hero--cine hero--split">
+  <div class="hero-band hv">
+    <div class="hv-bg" aria-hidden="true"><img src="/images/hero-team-lobby.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async"></div>
+    <div class="wrap hero hero--cine hero--split hv-wrap">
       <p class="hero-kicker hero-in" style="--i:0"><img src="/images/logo-mark-sm.webp" width="96" height="86" alt=""><span data-zh="专业护卫 · 高端交通与私人飞机 · 尊享体验">Professional protection · Premium transportation &amp; private aviation · Exclusive experiences</span></p>
       <div class="hero-top">
         <h1 class="hero-h1"><span class="hero-title display" data-letters>VVIP</span> <span class="hero-name hero-in" style="--i:1" data-zh="MSIA <em class=k>精英团队</em>服务">MSIA <em class=k>Team</em> Services</span></h1>
@@ -57,11 +57,10 @@
           <a class="hero-ig" href="https://www.instagram.com/vvipmsiateamservices_/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg><span data-zh="在 Instagram 看我们的客户">See our clients on Instagram</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
         </div>
       </div>
-      <figure class="hero-shot hero-in" style="--i:3">
-        <img src="/images/hero-team-lobby.webp" width="1600" height="900" alt="VVIP MSIA team in uniform walking into a hotel lobby" fetchpriority="high" decoding="async">
-        <figcaption class="chip is-place" data-zh="马来西亚 · 泰国">Malaysia · Thailand</figcaption>
-      </figure>
-      <dl class="trust hero-in" style="--i:4">
+    </div>
+    
+    <div class="wrap hv-wrap">
+      <dl class="trust hv-trust hero-in" style="--i:3">
         <div><dt data-zh="服务地区">Coverage</dt><dd data-zh="马来西亚与泰国">Malaysia &amp; Thailand</dd><dd class="sub" data-zh="吉隆坡 · 新山 · 峇株巴辖 · 槟城">KL · JB · Batu Pahat · Penang</dd></div>
         <div><dt data-zh="保镖兼司机">Bodyguard cum driver</dt><dd data-zh="RM450 / 8 小时">RM450 · 8 hours</dd><dd class="sub" data-zh="超时 RM40 / 小时">Overtime RM40/hour</dd></div>
         <div><dt data-zh="司机">Drivers</dt><dd data-zh="华人与马来司机">Chinese &amp; Malay</dd><dd class="sub" data-zh="中文、英文、马来文都可以沟通">Book in Chinese, English or Malay</dd></div>
@@ -144,12 +143,18 @@
     </p>
   </section>
 
-  <div class="section wrap">
-    <div class="svc-head rv">
-      <h2 class="chip-label" data-zh="服务与价格">Services</h2>
+  <section class="section wrap sx" aria-label="Services">
+    <div class="sx-grid">
+      <div class="sx-left rv">
+        <h2 class="chip-label" data-zh="服务与价格">Services</h2>
+        <ol class="sx-list" data-sx-list></ol>
+      </div>
+      <div class="sx-right rv" style="--i:1">
+        <p class="sx-title" data-zh="保镖、司机、私人飞机，<em class=k>一个团队搞定。</em>">One team for protection, chauffeur <em class=k>and private jet.</em></p>
+        <div class="sx-stage" data-sx-stage aria-live="polite"></div>
+      </div>
     </div>
-    <div class="svc-rows rv" data-home-services></div>
-  </div>
+  </section>
 
   <div class="section wrap coverage" id="coverage">
     <div class="rv">

@@ -332,7 +332,7 @@ function posterHTML(p, o = {}) {
   const tag = link ? 'a' : 'div';
   const n = PROJECTS.indexOf(p) + 1;
   return `<${tag} class="poster${o.rv ? ' rv' : ''}"${link ? ` href="${U(`/${WORK}/${p.slug}/`)}"` : ''} data-cat="${p.cat}" data-slug="${p.slug}" style="--i:${o.i || 0}">
-    <div class="poster-frame has-photo" style="--pbg:#16222e">
+    <div class="poster-frame has-photo" style="--pbg:#15181d">
       <img src="${p.img}" width="900" height="1350" alt="${o.alt === false ? '' : esc(L(p.alt))}"${o.eager ? '' : ' loading="lazy"'} decoding="async" style="object-position:${p.focus}">
       <span class="pnum" aria-hidden="true">${pad(n)}</span>
       <span class="pico" aria-hidden="true">${ic(p.icon)}</span>
@@ -373,6 +373,7 @@ function renderCollections() {
   put('[data-footer-work]', PROJECTS.slice(0, 5).map((p) => `<li><a href="${U(`/${WORK}/${p.slug}/`)}">${L(p.title)}</a></li>`).join('') + `<li><a href="${U(`/${WORK}/`)}">${L(UI.all)}</a></li>`);
   put('[data-footer-kl]', GUIDES.map((g) => `<li><a href="${U(`/${g.slug}/`)}">${guideLabel(g)}</a></li>`).join(''));
   put('[data-footer-cities]', CITIES.map((c) => `<li><a href="${U(`/${c.slug}/`)}">${L(c.linkLabel)}</a></li>`).join(''));
+  renderSX();
   put('[data-home-services]', SERVICES.map((s, i) => `<a class="svc-row" href="${U(`/services/#svc-${s.id}`)}">
       <span class="n">${pad(i + 1)}</span><span class="h3">${L(s.name)}</span><span class="d">${L(s.line)}</span><span class="p">${L(s.price)}</span>${ic('arrow-right')}
     </a>`).join(''));
@@ -1218,7 +1219,7 @@ function renderMap() {
       <text x="${tx}" y="${ty}" text-anchor="${anchor}">${names[k][0]}</text><text class="code" x="${tx}" y="${ty + 17}" text-anchor="${anchor}">${names[k][1]}</text></g>`;
   };
   box.innerHTML = `<svg viewBox="0 0 ${MAP.W} ${MAP.H}" role="img" aria-label="${esc(L({ en: 'Route map: Thailand, Penang, Kuala Lumpur, Batu Pahat, Johor Bahru', zh: '路线图：泰国、槟城、吉隆坡、峇株巴辖、新山' }))}">
-    <defs><linearGradient id="landFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2f48"/><stop offset="1" stop-color="#16263b"/></linearGradient></defs>
+    <defs><linearGradient id="landFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2126"/><stop offset="1" stop-color="#16181c"/></linearGradient></defs>
     <path class="near" d="${MAP.near}"/><path class="land" d="${MAP.main}"/>
     <text class="country" x="300" y="215">${L({ en: 'Thailand', zh: '泰 国' })}</text>
     <text class="country" x="345" y="745">${L({ en: 'Malaysia', zh: '马来西亚' })}</text>
@@ -1272,7 +1273,7 @@ const globeIO = 'IntersectionObserver' in window ? new IntersectionObserver((en)
   const el = e.target; globeIO.unobserve(el);
   loadGlobe().then((G) => {
     if (!el.isConnected || globeKill.has(el)) return;
-    try { globeKill.set(el, G.mount(el, { reduced: reduced(), narrow: window.innerWidth < 760 })); el.classList.add('on'); } catch (err) { /* no WebGL: the banner stays as it is */ }
+    try { globeKill.set(el, G.mount(el, { reduced: reduced(), narrow: window.innerWidth < 760, steel: "#d8b97c", highlight: "#f7f0e2" })); el.classList.add('on'); } catch (err) { /* no WebGL: the banner stays as it is */ }
   }).catch(() => {});
 }), { rootMargin: '300px 0px' }) : null;
 function initGlobes() {
@@ -1281,6 +1282,66 @@ function initGlobes() {
   $$('[data-globe]').forEach((el) => { if (!globeKill.has(el)) globeIO.observe(el); });
 }
 
+
+/* HOME SERVICES SHOWCASE: numbered list + photo stage with a WhatsApp-style booking stack */
+const SX = [
+  { id: 'bodyguard', img: 'team-four.webp', chat: [
+    ['c', { en: 'Need a bodyguard to drive my car tomorrow, 9am to 5pm', zh: '明天 9 点到 5 点，要一位保镖帮我开车' }],
+    ['v', { en: 'Noted. RM450 for 8 hours, overtime RM40/hour', zh: '收到，8 小时 RM450，超时每小时 RM40' }],
+    ['v', { en: 'Confirmed. He will be at your lobby at 8:45am', zh: '已确认，他 8:45 在你楼下大堂等' }, 1] ] },
+  { id: 'airport', img: 'driver-rain.webp', chat: [
+    ['c', { en: 'Landing at KLIA 10pm tomorrow, 3 people, Chinese-speaking driver please', zh: '明晚 10 点到 KLIA，3 个人，要华语司机' }],
+    ['v', { en: 'Alphard arranged. We will track your flight', zh: 'Alphard 已安排，我们会跟进航班' }],
+    ['v', { en: 'Your driver is waiting at the arrival hall', zh: '司机已在入境大厅等你' }, 1] ] },
+  { id: 'city', img: 'alphard-black-close.webp', chat: [
+    ['c', { en: 'Meetings around KL today, about 4 hours', zh: '今天在 KL 开会要用车，大概 4 小时' }],
+    ['v', { en: 'Alphard with chauffeur, RM110/hour, fuel and tolls included', zh: 'Alphard 配司机，每小时 RM110，含油费和过路费' }],
+    ['v', { en: 'Booked. Pick-up 2pm at your hotel', zh: '已预订，下午 2 点酒店门口接你' }, 1] ] },
+  { id: 'charter', img: 'fleet-kl.webp', chat: [
+    ['c', { en: 'KL to Genting this Saturday, 8 people', zh: '这个星期六 KL 去云顶，8 个人' }],
+    ['v', { en: 'Two Alphards, drivers who know the route', zh: '安排两辆 Alphard，司机熟路' }],
+    ['v', { en: 'Confirmed. Quote sent to you', zh: '已确认，报价已发给你' }, 1] ] },
+  { id: 'thailand', img: 'alphard-bangkok.webp', chat: [
+    ['c', { en: 'Bangkok next month, need an escort from the airport to the hotel', zh: '下个月去曼谷，要机场到酒店的护送' }],
+    ['v', { en: 'Police escort from RM1,500. Local guide available too', zh: '警车护送 RM1,500 起，也可以安排当地导游' }],
+    ['v', { en: 'Arranged. One team handles the whole trip', zh: '已安排，全程同一个团队负责' }, 1] ] },
+  { id: 'jet', img: 'jet-cabin.webp', chat: [
+    ['c', { en: 'Private jet to Phuket for 4 people', zh: '4 个人要包机去普吉' }],
+    ['v', { en: 'Choose your jet. Cars waiting at both ends', zh: '可以选机型，起飞落地两边都有车' }],
+    ['v', { en: 'Quote is ready', zh: '报价已准备好' }, 1] ] },
+];
+const SX_UI = { you: { en: 'You', zh: '你' }, sent: { en: 'Sent', zh: '已发送' }, book: { en: 'WhatsApp us', zh: 'WhatsApp 咨询' }, more: { en: 'Details', zh: '详情' } };
+let sxTimer = 0, sxAuto = true;
+function sxShow(i) {
+  const list = $('[data-sx-list]'), stage = $('[data-sx-stage]'); if (!list || !stage) return;
+  $$('.sx-item', list).forEach((li, k) => { li.classList.toggle('is-on', k === i); li.querySelector('.sx-q').setAttribute('aria-expanded', k === i ? 'true' : 'false'); });
+  $$('.sx-panel', stage).forEach((p, k) => { p.classList.toggle('is-on', k === i); });
+  stage.dataset.on = i;
+}
+function sxTick() {
+  clearTimeout(sxTimer);
+  if (!sxAuto || reduced()) return;
+  sxTimer = setTimeout(() => { const st = $('[data-sx-stage]'); if (!st || !st.isConnected) return; sxShow(((+st.dataset.on || 0) + 1) % SX.length); sxTick(); }, 7000);
+}
+function renderSX() {
+  const list = $('[data-sx-list]'), stage = $('[data-sx-stage]'); if (!list || !stage) return;
+  const byId = Object.fromEntries(SERVICES.map((s) => [s.id, s]));
+  list.innerHTML = SX.map((x, i) => { const s = byId[x.id]; return `<li class="sx-item">
+      <button class="sx-q" type="button" data-sx="${i}" aria-expanded="false"><span class="n">${pad(i + 1)}</span><span class="t">${L(s.short || s.name)}</span></button>
+      <div class="sx-a"><div><p>${L(s.line)}</p><p class="sx-price">${L(s.price)}</p>
+        <div class="sx-btns"><a class="btn btn-sm" href="${SITE.waLink}" target="_blank" rel="noopener">${ic('message')} ${L(SX_UI.book)}</a><a class="sx-more" href="${U(`/services/#svc-${s.id}`)}">${L(SX_UI.more)} ${ic('arrow-right')}</a></div></div></div>
+    </li>`; }).join('');
+  stage.innerHTML = SX.map((x, i) => `<div class="sx-panel" style="--n:${x.chat.length}">
+      <figure class="sx-photo"><img src="/images/${x.img}" alt="" loading="lazy" decoding="async"></figure>
+      <div class="sx-chat">${x.chat.map(([who, t, last], k) => `<div class="sx-msg sx-${who}" style="--k:${k}">
+        <div class="sx-meta"><span class="sx-av">${who === 'v' ? '<img src="/images/logo-mark-sm.webp" alt="">' : ''}</span><b>${who === 'v' ? 'VVIP' : L(SX_UI.you)}</b>${last ? `<span class="sx-ok">✓ ${L(SX_UI.sent)}</span>` : ''}</div>
+        <p>${L(t)}</p></div>`).join('')}</div>
+    </div>`).join('');
+  sxShow(0); sxAuto = true; sxTick();
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((en) => en.forEach((e) => { stage.classList.toggle('in-view', e.isIntersecting); }), { threshold: .25 }); io.observe(stage); } else stage.classList.add('in-view');
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-sx]'); if (!b) return; sxAuto = false; clearTimeout(sxTimer); sxShow(+b.dataset.sx); });
+
 /* HERO THREADS: steel-blue light lines converging near the logo */
 (() => {
   const el = $('[data-threads]');
@@ -1288,7 +1349,7 @@ function initGlobes() {
   const narrow = window.innerWidth < 760;
   try {
     WebThreads.mount(el, {
-      colors: ['#2b4a72', '#7fa3cf', '#cfdef0'], coreColor: '#eef5ff',
+      colors: ['#6b5330', '#c4a265', '#ecd9b0'], coreColor: '#f7f0e2',
       threadCount: narrow ? 5 : 7, frequency: 4, speed: 0.1, spread: narrow ? 0.16 : 0.22, taper: 0.9,
       position: narrow ? 0.62 : 0.5, pinch: narrow ? 0.22 : 0.16, glow: 0.016, falloff: 0.62, thickness: 1,
       brightness: 0.5, opacity: 0.8, depth: 0.6, fade: 0.35, grain: 0.03,
