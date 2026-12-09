@@ -478,3 +478,5 @@ html[lang^="zh"] body { line-break: strict; }
   .road-photo img { transition: transform 440ms var(--ease-out); }
   .road-card:hover img { transform: scale(1.045); }
 }
+
+.footer-col .footer-sub { margin-top: 28px; }

@@ -1217,6 +1217,8 @@ html[lang^="zh"] body { line-break: strict; }
   .road-card:hover img { transform: scale(1.045); }
 }
 
+.footer-col .footer-sub { margin-top: 28px; }
+
 </style>
 <meta property="og:locale" content="en_MY"><link rel="canonical" href="https://www.vvipmsia.com/scenarios/cross-border/"><link rel="alternate" hreflang="en" href="https://www.vvipmsia.com/scenarios/cross-border/"><link rel="alternate" hreflang="zh-Hans" href="https://www.vvipmsia.com/zh/scenarios/cross-border/"><link rel="alternate" hreflang="x-default" href="https://www.vvipmsia.com/scenarios/cross-border/"><script type="application/ld+json" id="ld-page">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.vvipmsia.com/"},{"@type":"ListItem","position":2,"name":"Scenarios","item":"https://www.vvipmsia.com/scenarios/"},{"@type":"ListItem","position":3,"name":"Cross‑Border Travel & Protection","item":"https://www.vvipmsia.com/scenarios/cross-border/"}]}]}</script></head>
 <body>
@@ -1441,6 +1443,8 @@ html[lang^="zh"] body { line-break: strict; }
       <div class="footer-col">
         <h3 data-zh="服务地区" data-en="Areas we serve">Areas we serve</h3>
         <ul data-footer-cities=""><li><a href="/bodyguard-kuala-lumpur/">Bodyguard in Kuala Lumpur</a></li><li><a href="/bodyguard-johor-bahru/">Bodyguard in Johor Bahru</a></li><li><a href="/bodyguard-batu-pahat/">Bodyguard in Batu Pahat</a></li><li><a href="/bodyguard-penang/">Bodyguard in Penang</a></li><li><a href="/bodyguard-thailand/">Bodyguard in Thailand</a></li></ul>
+        <h3 class="footer-sub" data-zh="吉隆坡服务" data-en="Kuala Lumpur services">Kuala Lumpur services</h3>
+        <ul data-footer-kl=""><li><a href="/chauffeur-service-kl/">Chauffeur service Kuala Lumpur</a></li><li><a href="/klia-airport-transfer/">KLIA airport transfer</a></li><li><a href="/bodyguard-driver-kl/">Bodyguard cum driver Kuala Lumpur</a></li><li><a href="/kl-private-car-charter/">KL car charter and day tours</a></li><li><a href="/event-security-kl/">Event security Kuala Lumpur</a></li><li><a href="/transaction-escort-kl/">Transaction escort Kuala Lumpur</a></li></ul>
       </div>
       <div class="footer-col contact-col">
         <h3 data-zh="联系" data-en="Contact">Contact</h3>
@@ -2449,6 +2453,7 @@ function renderCollections() {
       <span class="n">${pad(i + 1)}</span><span class="t">${L(p.title)}</span><span class="cl">${L(p.summary)}</span><span class="ct">${catLabel(p.cat)}</span><span class="y"></span>${ic('arrow-up-right')}
     </a>`).join(''));
   put('[data-footer-work]', PROJECTS.slice(0, 5).map((p) => `<li><a href="${U(`/${WORK}/${p.slug}/`)}">${L(p.title)}</a></li>`).join('') + `<li><a href="${U(`/${WORK}/`)}">${L(UI.all)}</a></li>`);
+  put('[data-footer-kl]', GUIDES.map((g) => `<li><a href="${U(`/${g.slug}/`)}">${guideLabel(g)}</a></li>`).join(''));
   put('[data-footer-cities]', CITIES.map((c) => `<li><a href="${U(`/${c.slug}/`)}">${L(c.linkLabel)}</a></li>`).join(''));
   put('[data-home-services]', SERVICES.map((s, i) => `<a class="svc-row" href="${U(`/services/#svc-${s.id}`)}">
       <span class="n">${pad(i + 1)}</span><span class="h3">${L(s.name)}</span><span class="d">${L(s.line)}</span><span class="p">${L(s.price)}</span>${ic('arrow-right')}

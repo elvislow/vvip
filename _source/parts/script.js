@@ -371,6 +371,7 @@ function renderCollections() {
       <span class="n">${pad(i + 1)}</span><span class="t">${L(p.title)}</span><span class="cl">${L(p.summary)}</span><span class="ct">${catLabel(p.cat)}</span><span class="y"></span>${ic('arrow-up-right')}
     </a>`).join(''));
   put('[data-footer-work]', PROJECTS.slice(0, 5).map((p) => `<li><a href="${U(`/${WORK}/${p.slug}/`)}">${L(p.title)}</a></li>`).join('') + `<li><a href="${U(`/${WORK}/`)}">${L(UI.all)}</a></li>`);
+  put('[data-footer-kl]', GUIDES.map((g) => `<li><a href="${U(`/${g.slug}/`)}">${guideLabel(g)}</a></li>`).join(''));
   put('[data-footer-cities]', CITIES.map((c) => `<li><a href="${U(`/${c.slug}/`)}">${L(c.linkLabel)}</a></li>`).join(''));
   put('[data-home-services]', SERVICES.map((s, i) => `<a class="svc-row" href="${U(`/services/#svc-${s.id}`)}">
       <span class="n">${pad(i + 1)}</span><span class="h3">${L(s.name)}</span><span class="d">${L(s.line)}</span><span class="p">${L(s.price)}</span>${ic('arrow-right')}
