@@ -345,21 +345,53 @@ function posterHTML(p, o = {}) {
   </${tag}>`;
 }
 
+const QF_UI = {
+  name: { en: 'Your name', zh: '你的名字' }, phone: { en: 'Phone / WhatsApp', zh: '电话 / WhatsApp' },
+  svc: { en: 'Service needed', zh: '需要什么服务' }, date: { en: 'Date', zh: '日期' }, place: { en: 'Location / destination', zh: '地点 / 目的地' },
+  msg: { en: 'Anything else? (optional)', zh: '其他细节（可不填）' }, send: { en: 'Send on WhatsApp', zh: '用 WhatsApp 发送' },
+  note: { en: 'Opens WhatsApp with your message written. Nothing is stored.', zh: '会打开 WhatsApp，信息已经帮你写好，网站不储存资料。' },
+  direct: { en: 'Or message us directly', zh: '或直接联系我们' }, bad: { en: 'Please fill in your name, phone and service.', zh: '请填写名字、电话和服务。' },
+};
 function ctaHTML() {
-  return `<section class="cta-band on-ink" aria-label="Enquire">
-    <div class="cta-globe" aria-hidden="true" data-globe></div>
-    <div class="wrap">
-      <div>
-        <h2 class="rv">${L(UI.ctaH)}</h2>
-        <p class="rv" style="--i:1">${L(UI.ctaP)}</p>
+  const opts = SERVICES.map((x) => `<option value="${x.id}">${L(x.short || x.name)}</option>`).join('') + `<option value="other">${L(UI.other)}</option>`;
+  return `<section class="qf" aria-label="Enquire">
+    <svg class="qf-globe" viewBox="0 0 600 660" aria-hidden="true"><g><ellipse cx="300" cy="330" rx="52" ry="300" transform="rotate(4 300 330)"/><ellipse cx="300" cy="330" rx="112" ry="300" transform="rotate(8 300 330)"/><ellipse cx="300" cy="330" rx="168" ry="300" transform="rotate(12 300 330)"/><ellipse cx="300" cy="330" rx="216" ry="300" transform="rotate(16 300 330)"/><ellipse cx="300" cy="330" rx="254" ry="300" transform="rotate(20 300 330)"/><ellipse cx="300" cy="330" rx="282" ry="300" transform="rotate(24 300 330)"/><ellipse cx="300" cy="330" rx="297" ry="300" transform="rotate(29 300 330)"/><ellipse cx="300" cy="330" rx="299" ry="300" transform="rotate(33 300 330)"/><ellipse cx="300" cy="330" rx="288" ry="300" transform="rotate(37 300 330)"/><ellipse cx="300" cy="330" rx="265" ry="300" transform="rotate(41 300 330)"/><ellipse cx="300" cy="330" rx="230" ry="300" transform="rotate(46 300 330)"/><ellipse cx="300" cy="330" rx="185" ry="300" transform="rotate(50 300 330)"/><ellipse cx="300" cy="330" rx="132" ry="300" transform="rotate(54 300 330)"/><ellipse cx="300" cy="330" rx="73" ry="300" transform="rotate(58 300 330)"/><ellipse cx="300" cy="330" rx="10" ry="300" transform="rotate(62 300 330)"/><ellipse cx="300" cy="330" rx="300" ry="290"/><ellipse cx="300" cy="330" rx="300" ry="260"/><ellipse cx="300" cy="330" rx="300" ry="212"/><ellipse cx="300" cy="330" rx="300" ry="150"/><ellipse cx="300" cy="330" rx="300" ry="78"/></g><circle cx="300" cy="60" r="5"/><text x="314" y="65">{3.14, 101.69}</text></svg>
+    <div class="wrap qf-grid">
+      <div class="qf-copy rv">
+        <h2>${L(UI.ctaH)}</h2>
+        <p>${L(UI.ctaP)}</p>
+        <div class="qf-direct"><small>${L(QF_UI.direct)}</small>
+          <a href="${SITE.waLink}" target="_blank" rel="noopener">${ic('message')} WhatsApp ${SITE.waDisplay}</a>
+          <button type="button" data-copy="${SITE.waDisplay}">${ic('copy')} ${L(UI.ctaCopy)}</button></div>
       </div>
-      <div class="btn-row rv" style="--i:2">
-        <a class="btn btn-light" href="${SITE.waLink}" target="_blank" rel="noopener">${ic('message')} ${L(UI.ctaBtn)}</a>
-        <button class="btn btn-ghost-light" type="button" data-copy="${SITE.waDisplay}">${ic('copy')} ${L(UI.ctaCopy)}</button>
-      </div>
+      <form class="qf-form rv" style="--i:1" novalidate data-qf>
+        <label class="qf-f"><span>${L(QF_UI.name)}</span><input name="name" type="text" autocomplete="name" required></label>
+        <label class="qf-f"><span>${L(QF_UI.phone)}</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" required></label>
+        <label class="qf-f qf-sel"><span>${L(QF_UI.svc)}</span><select name="svc" required><option value="" selected disabled>—</option>${opts}</select></label>
+        <div class="qf-two">
+          <label class="qf-f"><span>${L(QF_UI.date)}</span><input name="date" type="date"></label>
+          <label class="qf-f"><span>${L(QF_UI.place)}</span><input name="place" type="text"></label>
+        </div>
+        <label class="qf-f"><span>${L(QF_UI.msg)}</span><textarea name="msg" rows="3" maxlength="800"></textarea></label>
+        <p class="qf-err" role="alert" hidden>${L(QF_UI.bad)}</p>
+        <div class="qf-foot"><button class="qf-btn" type="submit">${ic('message')} ${L(QF_UI.send)}</button><small>${L(QF_UI.note)}</small></div>
+      </form>
     </div>
   </section>`;
 }
+document.addEventListener('submit', (e) => {
+  const f = e.target.closest('[data-qf]'); if (!f) return;
+  e.preventDefault();
+  const g = (n) => (f.elements[n].value || '').trim();
+  const bad = [['name', g('name').length < 2], ['phone', g('phone').replace(/\D/g, '').length < 8], ['svc', !g('svc')]];
+  bad.forEach(([n, b]) => f.elements[n].closest('.qf-f').classList.toggle('is-bad', b));
+  const err = f.querySelector('.qf-err'); const first = bad.find(([, b]) => b);
+  err.hidden = !first; if (first) { f.elements[first[0]].focus(); return; }
+  const labels = L(UI.sum);
+  const rows = [[labels[0], g('name')], [labels[1], g('phone')], [labels[2], serviceLabel(g('svc'))], [labels[3], g('date')], [labels[4], g('place')], [labels[6], g('msg')]].filter(([, v]) => v);
+  const text = `${L(UI.waIntro)}\n` + rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+  window.open(`https://wa.me/${SITE.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+});
 
 function renderCollections() {
   $$('[data-tools]').forEach((ul) => {

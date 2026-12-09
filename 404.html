@@ -1446,6 +1446,74 @@ html[lang^="zh"] .sx-title .k { display: block; }
   .sx-msg { bottom: auto; top: calc(var(--k) * 92px); left: calc(var(--k) * 4%); width: 88%; }
 }
 
+/* About: AgentMail-style bento (two cards, tall photo, two cards) */
+.ab-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+.ab-title { font-family: var(--font-display); font-size: clamp(34px, 4vw, 58px); line-height: 1.05; color: var(--ink); margin: 18px 0 0; }
+.ab-lead { color: var(--muted); font-size: 16px; line-height: 1.65; margin: 0 0 16px; max-width: 56ch; }
+.ab-lead strong { color: var(--ink); font-weight: 400; }
+.ab-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: repeat(2, minmax(220px, auto)); gap: 10px; grid-template-areas: "a1 ph a3" "a2 ph a4"; }
+.ab-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 2vw, 28px); border-radius: 8px; background: #15181e; border: 1px solid var(--line); overflow: hidden; transition: border-color .3s, background .3s; }
+.ab-card:hover { border-color: rgba(216, 185, 124, .3); background: #181b21; }
+.a1 { grid-area: a1; } .a2 { grid-area: a2; } .a3 { grid-area: a3; } .a4 { grid-area: a4; }
+.ab-ic { position: absolute; top: clamp(20px, 2vw, 28px); left: clamp(20px, 2vw, 28px); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(216, 185, 124, .35); color: var(--steel); }
+.ab-ic .ic { width: 17px; height: 17px; }
+.ab-card h3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(20px, 1.7vw, 24px); color: var(--ink); margin: 70px 0 8px; }
+.ab-card p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); max-width: 32ch; }
+.ab-photo { grid-area: ph; position: relative; margin: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); min-height: 450px; }
+.ab-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) contrast(1.05); }
+.ab-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 15, 20, .8), transparent 45%); }
+.ab-photo figcaption { position: absolute; z-index: 1; left: 0; right: 0; bottom: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: rgba(238, 234, 226, .8); }
+.ab-photo figcaption img { width: 34px; height: auto; }
+@media (max-width: 900px) {
+  .ab-head { grid-template-columns: 1fr; align-items: start; }
+  .ab-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; grid-template-areas: "ph ph" "a1 a2" "a3 a4"; }
+  .ab-photo { min-height: 320px; }
+}
+@media (max-width: 560px) {
+  .ab-grid { grid-template-columns: 1fr; grid-template-areas: "ph" "a1" "a2" "a3" "a4"; }
+  .ab-card h3 { margin-top: 0; padding-left: 52px; min-height: 38px; display: flex; align-items: center; }
+  .ab-card p { padding-left: 52px; }
+}
+
+/* Enquiry: light AgentMail-style form section, replaces the dark CTA band sitewide */
+.qf { position: relative; overflow: hidden; background: #ece7dd; color: #16181c; isolation: isolate; }
+.qf-globe { position: absolute; left: -160px; bottom: -400px; width: 640px; height: auto; z-index: -1; pointer-events: none; }
+.qf-globe ellipse { fill: none; stroke: rgba(22, 24, 28, .16); stroke-width: 1; }
+.qf-globe circle { fill: #8a6d3b; }
+.qf-globe text { fill: #16181c; font: italic 15px var(--font); }
+.qf-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 6vw, 110px); padding-block: clamp(80px, 9vw, 140px); align-items: start; }
+.qf-copy h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 4.4vw, 64px); line-height: 1.04; margin: 0 0 18px; color: #16181c; }
+.qf-copy h2 .k { color: #8a6d3b; }
+.qf-copy p { font-size: 16px; line-height: 1.6; color: #4a4a46; max-width: 38ch; margin: 0 0 32px; }
+.qf-direct { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-top: 18px; border-top: 1px solid rgba(22, 24, 28, .14); max-width: 420px; }
+.qf-direct small { width: 100%; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #6b6a64; }
+.qf-direct a, .qf-direct button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #16181c; }
+.qf-direct button { font-size: 13.5px; color: #6b6a64; }
+.qf-direct a:hover, .qf-direct button:hover { color: #8a6d3b; }
+.qf-direct .ic { width: 16px; height: 16px; }
+.qf-form { display: grid; gap: 10px; }
+.qf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qf-f { display: grid; gap: 6px; }
+.qf-f span { font-size: 12.5px; color: #55544f; }
+.qf-f input, .qf-f select, .qf-f textarea { box-sizing: border-box; width: 100%; font: 400 16px/1.4 var(--font); color: #16181c; background: #f6f3ec; border: 1px solid rgba(22, 24, 28, .16); border-radius: 6px; padding: 11px 12px; outline: none; transition: border-color .2s, box-shadow .2s; }
+.qf-f textarea { resize: vertical; min-height: 84px; }
+.qf-f select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #55544f 50%), linear-gradient(135deg, #55544f 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+.qf-f input:focus, .qf-f select:focus, .qf-f textarea:focus { border-color: #8a6d3b; box-shadow: 0 0 0 3px rgba(138, 109, 59, .18); }
+.qf-f.is-bad input, .qf-f.is-bad select { border-color: #a1412d; }
+.qf-err { margin: 0; font-size: 13.5px; color: #a1412d; }
+.qf-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 6px; }
+.qf-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 20px; border-radius: 6px; background: #16181c; color: #f1ead9; font: 700 15px/1 var(--font); transition: background .2s; }
+.qf-btn:hover { background: #2a2620; }
+.qf-btn:focus-visible { outline: 2px solid #8a6d3b; outline-offset: 3px; }
+.qf-btn .ic { width: 17px; height: 17px; }
+.qf-foot small { font-size: 12.5px; color: #6b6a64; max-width: 30ch; line-height: 1.45; }
+@media (max-width: 860px) {
+  .qf-grid { grid-template-columns: 1fr; }
+  .qf-globe { left: auto; right: -260px; bottom: auto; top: -200px; opacity: .7; }
+}
+@media (max-width: 480px) { .qf-two { grid-template-columns: 1fr; } .qf-btn { width: 100%; justify-content: center; box-sizing: border-box; } }
+html[lang^="zh"] .ab-title .k { display: block; }
+
 </style>
 <meta property="og:locale" content="en_MY"></head>
 <body>
@@ -2589,21 +2657,53 @@ function posterHTML(p, o = {}) {
   </${tag}>`;
 }
 
+const QF_UI = {
+  name: { en: 'Your name', zh: '你的名字' }, phone: { en: 'Phone / WhatsApp', zh: '电话 / WhatsApp' },
+  svc: { en: 'Service needed', zh: '需要什么服务' }, date: { en: 'Date', zh: '日期' }, place: { en: 'Location / destination', zh: '地点 / 目的地' },
+  msg: { en: 'Anything else? (optional)', zh: '其他细节（可不填）' }, send: { en: 'Send on WhatsApp', zh: '用 WhatsApp 发送' },
+  note: { en: 'Opens WhatsApp with your message written. Nothing is stored.', zh: '会打开 WhatsApp，信息已经帮你写好，网站不储存资料。' },
+  direct: { en: 'Or message us directly', zh: '或直接联系我们' }, bad: { en: 'Please fill in your name, phone and service.', zh: '请填写名字、电话和服务。' },
+};
 function ctaHTML() {
-  return `<section class="cta-band on-ink" aria-label="Enquire">
-    <div class="cta-globe" aria-hidden="true" data-globe></div>
-    <div class="wrap">
-      <div>
-        <h2 class="rv">${L(UI.ctaH)}</h2>
-        <p class="rv" style="--i:1">${L(UI.ctaP)}</p>
+  const opts = SERVICES.map((x) => `<option value="${x.id}">${L(x.short || x.name)}</option>`).join('') + `<option value="other">${L(UI.other)}</option>`;
+  return `<section class="qf" aria-label="Enquire">
+    <svg class="qf-globe" viewBox="0 0 600 660" aria-hidden="true"><g><ellipse cx="300" cy="330" rx="52" ry="300" transform="rotate(4 300 330)"/><ellipse cx="300" cy="330" rx="112" ry="300" transform="rotate(8 300 330)"/><ellipse cx="300" cy="330" rx="168" ry="300" transform="rotate(12 300 330)"/><ellipse cx="300" cy="330" rx="216" ry="300" transform="rotate(16 300 330)"/><ellipse cx="300" cy="330" rx="254" ry="300" transform="rotate(20 300 330)"/><ellipse cx="300" cy="330" rx="282" ry="300" transform="rotate(24 300 330)"/><ellipse cx="300" cy="330" rx="297" ry="300" transform="rotate(29 300 330)"/><ellipse cx="300" cy="330" rx="299" ry="300" transform="rotate(33 300 330)"/><ellipse cx="300" cy="330" rx="288" ry="300" transform="rotate(37 300 330)"/><ellipse cx="300" cy="330" rx="265" ry="300" transform="rotate(41 300 330)"/><ellipse cx="300" cy="330" rx="230" ry="300" transform="rotate(46 300 330)"/><ellipse cx="300" cy="330" rx="185" ry="300" transform="rotate(50 300 330)"/><ellipse cx="300" cy="330" rx="132" ry="300" transform="rotate(54 300 330)"/><ellipse cx="300" cy="330" rx="73" ry="300" transform="rotate(58 300 330)"/><ellipse cx="300" cy="330" rx="10" ry="300" transform="rotate(62 300 330)"/><ellipse cx="300" cy="330" rx="300" ry="290"/><ellipse cx="300" cy="330" rx="300" ry="260"/><ellipse cx="300" cy="330" rx="300" ry="212"/><ellipse cx="300" cy="330" rx="300" ry="150"/><ellipse cx="300" cy="330" rx="300" ry="78"/></g><circle cx="300" cy="60" r="5"/><text x="314" y="65">{3.14, 101.69}</text></svg>
+    <div class="wrap qf-grid">
+      <div class="qf-copy rv">
+        <h2>${L(UI.ctaH)}</h2>
+        <p>${L(UI.ctaP)}</p>
+        <div class="qf-direct"><small>${L(QF_UI.direct)}</small>
+          <a href="${SITE.waLink}" target="_blank" rel="noopener">${ic('message')} WhatsApp ${SITE.waDisplay}</a>
+          <button type="button" data-copy="${SITE.waDisplay}">${ic('copy')} ${L(UI.ctaCopy)}</button></div>
       </div>
-      <div class="btn-row rv" style="--i:2">
-        <a class="btn btn-light" href="${SITE.waLink}" target="_blank" rel="noopener">${ic('message')} ${L(UI.ctaBtn)}</a>
-        <button class="btn btn-ghost-light" type="button" data-copy="${SITE.waDisplay}">${ic('copy')} ${L(UI.ctaCopy)}</button>
-      </div>
+      <form class="qf-form rv" style="--i:1" novalidate data-qf>
+        <label class="qf-f"><span>${L(QF_UI.name)}</span><input name="name" type="text" autocomplete="name" required></label>
+        <label class="qf-f"><span>${L(QF_UI.phone)}</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" required></label>
+        <label class="qf-f qf-sel"><span>${L(QF_UI.svc)}</span><select name="svc" required><option value="" selected disabled>—</option>${opts}</select></label>
+        <div class="qf-two">
+          <label class="qf-f"><span>${L(QF_UI.date)}</span><input name="date" type="date"></label>
+          <label class="qf-f"><span>${L(QF_UI.place)}</span><input name="place" type="text"></label>
+        </div>
+        <label class="qf-f"><span>${L(QF_UI.msg)}</span><textarea name="msg" rows="3" maxlength="800"></textarea></label>
+        <p class="qf-err" role="alert" hidden>${L(QF_UI.bad)}</p>
+        <div class="qf-foot"><button class="qf-btn" type="submit">${ic('message')} ${L(QF_UI.send)}</button><small>${L(QF_UI.note)}</small></div>
+      </form>
     </div>
   </section>`;
 }
+document.addEventListener('submit', (e) => {
+  const f = e.target.closest('[data-qf]'); if (!f) return;
+  e.preventDefault();
+  const g = (n) => (f.elements[n].value || '').trim();
+  const bad = [['name', g('name').length < 2], ['phone', g('phone').replace(/\D/g, '').length < 8], ['svc', !g('svc')]];
+  bad.forEach(([n, b]) => f.elements[n].closest('.qf-f').classList.toggle('is-bad', b));
+  const err = f.querySelector('.qf-err'); const first = bad.find(([, b]) => b);
+  err.hidden = !first; if (first) { f.elements[first[0]].focus(); return; }
+  const labels = L(UI.sum);
+  const rows = [[labels[0], g('name')], [labels[1], g('phone')], [labels[2], serviceLabel(g('svc'))], [labels[3], g('date')], [labels[4], g('place')], [labels[6], g('msg')]].filter(([, v]) => v);
+  const text = `${L(UI.waIntro)}\n` + rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+  window.open(`https://wa.me/${SITE.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+});
 
 function renderCollections() {
   $$('[data-tools]').forEach((ul) => {
