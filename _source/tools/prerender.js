@@ -22,7 +22,8 @@ const server = http.createServer((req, res) => {
 const SCEN = ['business', 'celebrity', 'high-value', 'events', 'cross-border', 'airport-transfers', 'city-alphard', 'charter', 'private-jet'];
 const CITY = ['bodyguard-kuala-lumpur', 'bodyguard-johor-bahru', 'bodyguard-batu-pahat', 'bodyguard-penang', 'bodyguard-thailand'];
 const GUIDE = ['chauffeur-service-kl', 'klia-airport-transfer', 'bodyguard-driver-kl', 'kl-private-car-charter', 'event-security-kl', 'transaction-escort-kl'];
-const ROUTES = ['/', '/services/', '/scenarios/', '/contact/', ...SCEN.map((s) => `/scenarios/${s}/`), ...CITY.map((c) => `/${c}/`), ...GUIDE.map((g) => `/${g}/`)];
+const ARTS = ['bodyguard-cost-kuala-lumpur', 'bodyguard-cum-driver-vs-bodyguard', 'klia-to-kl-city-alphard', 'kl-to-genting-private-car'];
+const ROUTES = ['/', '/services/', '/scenarios/', '/contact/', '/guides/', ...ARTS.map((a) => `/guides/${a}/`), ...SCEN.map((s) => `/scenarios/${s}/`), ...CITY.map((c) => `/${c}/`), ...GUIDE.map((g) => `/${g}/`)];
 
 (async () => {
   await new Promise((r) => server.listen(8799, r));

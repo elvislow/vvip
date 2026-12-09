@@ -1219,6 +1219,19 @@ html[lang^="zh"] body { line-break: strict; }
 
 .footer-col .footer-sub { margin-top: 28px; }
 
+/* guides (articles) */
+.art-head { max-width: 860px; }
+.art-head .h1 { margin: 26px 0 20px; }
+.art-photo { aspect-ratio: 16 / 8; margin: clamp(32px, 4vw, 52px) 0 8px; }
+.art-photo img { width: 100%; height: 100%; object-fit: cover; }
+.article .case-block { max-width: 760px; }
+.article .case-block .body + .body { margin-top: 14px; }
+.art-list { margin-top: clamp(36px, 5vw, 64px); border-top: 1px solid var(--line-strong); }
+.art-list a { display: grid; gap: 10px; padding: 28px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.art-list a:hover .h3 { color: var(--steel-hi); }
+.art-list .body { color: var(--muted); max-width: 760px; }
+.art-go { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); }
+
 </style>
 <meta property="og:locale" content="zh_CN"><link rel="canonical" href="https://www.vvipmsia.com/zh/scenarios/business/"><link rel="alternate" hreflang="en" href="https://www.vvipmsia.com/scenarios/business/"><link rel="alternate" hreflang="zh-Hans" href="https://www.vvipmsia.com/zh/scenarios/business/"><link rel="alternate" hreflang="x-default" href="https://www.vvipmsia.com/scenarios/business/"><script type="application/ld+json" id="ld-page">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.vvipmsia.com/zh/"},{"@type":"ListItem","position":2,"name":"服务场景","item":"https://www.vvipmsia.com/zh/scenarios/"},{"@type":"ListItem","position":3,"name":"行政商务护卫","item":"https://www.vvipmsia.com/zh/scenarios/business/"}]}]}</script></head>
 <body>
@@ -1412,6 +1425,8 @@ html[lang^="zh"] body { line-break: strict; }
 <!-- KL SERVICE PAGES -->
 
 
+
+
 <!-- NOT FOUND -->
 
 
@@ -1433,6 +1448,7 @@ html[lang^="zh"] body { line-break: strict; }
           <li><a href="/zh/services/" data-zh="服务与价格" data-en="Services" data-zw="1"><span class="zw">服务</span>与<span class="zw">价格</span></a></li>
           <li><a href="/zh/scenarios/" data-zh="服务场景" data-en="Scenarios" data-zw="1"><span class="zw">服务</span><span class="zw">场景</span></a></li>
           <li><a href="/zh/#coverage" data-zh="服务地区" data-en="Coverage" data-zw="1"><span class="zw">服务</span><span class="zw">地区</span></a></li>
+          <li><a href="/zh/guides/" data-zh="攻略与问答" data-en="Guides" data-zw="1"><span class="zw">攻略</span>与<span class="zw">问答</span></a></li>
           <li><a href="/zh/contact/" data-zh="联系我们" data-en="Contact" data-zw="1"><span class="zw">联系</span><span class="zw">我们</span></a></li>
         </ul>
       </div>
@@ -2700,6 +2716,10 @@ function renderGuide(g) {
       <div class="rv"><h2 class="chip-label">${L(UI.cityQ)}</h2></div>
       <div class="acc rv" style="--i:1">${faqHTML(g.faq, 'gfaq')}</div>
     </section>
+    ${ARTICLES.some((a) => a.to === g.slug) ? `<nav class="section city-links" aria-label="${esc(L(ART_UI.index))}">
+      <h2 class="chip-label rv" style="margin-bottom:20px">${L(ART_UI.index)}</h2>
+      <ul class="city-list rv">${ARTICLES.filter((a) => a.to === g.slug).map((a) => `<li><a href="${U(`/guides/${a.slug}/`)}">${L(a.title)} ${ic('arrow-up-right')}</a></li>`).join('')}</ul>
+    </nav>` : ''}
     <nav class="section city-links" aria-label="${esc(L(KL_MORE))}">
       <h2 class="chip-label rv" style="margin-bottom:20px">${L(KL_MORE)}</h2>
       <ul class="city-list rv">${[...GUIDES.filter((x) => x !== g).map((x) => [U(`/${x.slug}/`), guideLabel(x)]), [U(`/${kl.slug}/`), L(kl.linkLabel)]].map(([h, t]) => `<li><a href="${h}">${t} ${ic('arrow-up-right')}</a></li>`).join('')}</ul>
@@ -2708,6 +2728,100 @@ function renderGuide(g) {
   zhWrap(box);
 }
 const KL_MORE = { en: 'More in Kuala Lumpur', zh: '吉隆坡其他服务' };
+/* =========================================================================
+   GUIDES: question-and-answer articles that lead to the service pages
+   ========================================================================= */
+const ARTICLES = [
+  {
+    slug: 'bodyguard-cost-kuala-lumpur', date: '2026-12-09', img: '/images/team-four.webp', to: 'bodyguard-driver-kl',
+    title: { en: 'How much does a bodyguard cost in Kuala Lumpur?', zh: '吉隆坡请保镖一天要多少钱？' },
+    lead: { en: 'Most people asking this want a straight number. Here is how bodyguard pricing in KL usually works, what changes the price, and what our own rates are.', zh: '会问这个问题的人，多数只想要一个直接的数字。这篇讲清楚吉隆坡请保镖一般怎么算钱、什么会影响价格，以及我们自己的收费。' },
+    body: [
+      [{ en: 'The short answer', zh: '先说答案' }, [{ en: `With us, a bodyguard cum driver is ${RATE_BODYGUARD} for an 8-hour block. Overtime is ${RATE_OT} per hour, and outstation trips add ${RATE_OUT} per day. The bodyguard drives your car; if you need a car as well, an Alphard with chauffeur can be added.`, zh: `在我们这里，保镖兼司机一节 8 小时 ${RATE_BODYGUARD}。超时每小时 ${RATE_OT}，外地出差每天加 ${RATE_OUT}。保镖开你的车；如果你也需要车，可以加配 Alphard 和司机。` }]],
+      [{ en: 'Why it is priced by the block', zh: '为什么按"节"算' }, [{ en: 'A bodyguard does not just show up at the door. Before the day, the route is planned, pick-up and drop-off points are checked and timing is worked out. That preparation is the same whether you need the bodyguard for three hours or eight, so most protection work is booked in blocks of hours rather than by the minute.', zh: '保镖不是到门口才开始工作。当天之前要先规划路线、确认上下车地点、算好时间。不管你要用三个小时还是八个小时，这些准备都一样，所以保镖服务大多按一节一节的时数来订，而不是按分钟算。' }]],
+      [{ en: 'What makes the price go up', zh: '什么会让价格变高' }, [{ en: 'More people on the team, longer hours, late nights, travel outside the city and events with crowds all add to the cost. A single bodyguard cum driver for a business day is the most economical setup; a celebrity appearance or a large event needs a bigger team and is quoted on request.', zh: '人手多、时间长、深夜、出城，或者人多的活动，都会增加费用。一位保镖兼司机跟一整天的商务行程，是最划算的安排；明星出场或大型活动需要更大的团队，会按需求报价。' }]],
+      [{ en: 'What to tell us for an exact quote', zh: '要准确报价，告诉我们这些' }, [{ en: 'The date, start time and expected hours, the places you will go, how many people need protection, and whether you need a car. Send it on WhatsApp and we reply with a plan and price.', zh: '日期、开始时间和大概要几个小时，会去哪些地方，有几个人需要保护，需不需要车。用 WhatsApp 发给我们，我们回复方案和价格。' }]],
+    ],
+    meta: [{ en: `Bodyguard Cost in KL: From ${RATE_BODYGUARD}/8h | VVIP MSIA`, zh: `吉隆坡请保镖多少钱？${RATE_BODYGUARD}/8小时起 | VVIP MSIA` }, { en: `How bodyguard pricing in Kuala Lumpur works: ${RATE_BODYGUARD} for 8 hours, overtime ${RATE_OT}/hour, and what changes the price.`, zh: `吉隆坡请保镖怎么收费：${RATE_BODYGUARD}/8小时，超时 ${RATE_OT}/小时，以及什么会影响价格。` }],
+  },
+  {
+    slug: 'bodyguard-cum-driver-vs-bodyguard', date: '2026-12-09', img: '/images/sclass-rear.webp', to: 'bodyguard-driver-kl',
+    title: { en: 'Bodyguard cum driver, or a bodyguard plus a driver?', zh: '保镖兼司机，还是保镖加司机？' },
+    lead: { en: 'Both setups keep you safe on the road. The difference is how many people are in the car, how much it costs and how visible the protection is.', zh: '两种安排都能让你在路上安全。差别在于车上坐几个人、花多少钱，以及保护有多显眼。' },
+    body: [
+      [{ en: 'Bodyguard cum driver', zh: '保镖兼司机' }, [{ en: `One trained person drives your car and protects you. They plan the route, wait at the door and walk you in and out. It is discreet, there is no extra seat taken, and it costs less: ${RATE_BODYGUARD} for 8 hours with us. It suits business days, meetings, shopping and most transactions.`, zh: `一位受过训练的人帮你开车，同时负责护卫。他规划路线、在门口等、陪你进出。低调，车上不用多坐一个人，费用也比较低：在我们这里 8 小时 ${RATE_BODYGUARD}。适合商务行程、开会、购物和大部分交易。` }]],
+      [{ en: 'A bodyguard plus a separate driver', zh: '保镖加另一位司机' }, [{ en: 'The driver stays with the car while the bodyguard stays with you. When you step out, the car is ready at the kerb the moment you come back. This works better for public appearances, crowds, events and tight schedules where every minute counts.', zh: '司机守着车，保镖跟着你。你下车办事，回来时车子已经在门口等。适合公开亮相、人多的场合、活动，以及分秒必争的行程。' }]],
+      [{ en: 'How to choose', zh: '怎么选' }, [{ en: 'If you mostly go from one meeting to the next and want to stay low-key, a bodyguard cum driver is enough. If people will recognise you, or you cannot afford to wait for the car, add a separate chauffeur. Not sure? Tell us the plan for the day and we suggest the setup.', zh: '如果你大多是一个会接一个会，想保持低调，保镖兼司机就够了。如果会被人认出来，或者你等不起车子，就再加一位司机。不确定的话，把当天的行程告诉我们，我们帮你建议。' }]],
+    ],
+    meta: [{ en: 'Bodyguard Cum Driver vs Bodyguard + Driver | VVIP MSIA', zh: '保镖兼司机，还是保镖加司机？| VVIP MSIA' }, { en: 'When one person who drives and protects is enough, and when you need a separate chauffeur. Costs and use cases in Kuala Lumpur.', zh: '什么时候一位保镖兼司机就够，什么时候要另外加司机。吉隆坡的费用和适合场合。' }],
+  },
+  {
+    slug: 'klia-to-kl-city-alphard', date: '2026-12-09', img: '/images/driver-rain.webp', to: 'klia-airport-transfer',
+    title: { en: 'KLIA to KL city by Alphard: how it works', zh: 'KLIA 到吉隆坡市区坐 Alphard：怎么订、怎么接' },
+    lead: { en: 'Landing at KLIA or KLIA2 and heading to KLCC, Bukit Bintang or your home? Here is what a private Alphard transfer involves, from booking to drop-off.', zh: '在 KLIA 或 KLIA2 落地，要去 KLCC、武吉免登或回家？这篇从预约到送达，讲清楚私人 Alphard 接送是怎样的。' },
+    body: [
+      [{ en: 'Before you fly', zh: '起飞之前' }, [{ en: 'Send us your flight number, arrival date, number of passengers and luggage, and your destination. We confirm the price per trip, with fuel and tolls included, and assign a chauffeur. Chinese and Malay drivers are both available.', zh: '把航班号、抵达日期、人数和行李数量、目的地发给我们。我们确认这一趟的价格（已含油费和过路费），并安排司机。华人司机和马来司机都有。' }]],
+      [{ en: 'When you land', zh: '落地之后' }, [{ en: 'We track your flight in real time, so a delay does not mean a missed pick-up. Your chauffeur meets you at arrivals, helps with luggage and walks you to the Alphard.', zh: '我们实时跟进航班，飞机延误也不会错过接机。司机在入境大厅等你，帮你拿行李，带你上 Alphard。' }]],
+      [{ en: 'On the road', zh: '路上' }, [{ en: 'The drive from KLIA to the city centre usually takes about an hour, depending on traffic. Need to stop on the way, or want a bodyguard for a VIP arrival? Tell us when you book.', zh: 'KLIA 到市中心一般大约一个小时，看路况而定。路上要停站，或者 VIP 抵达需要保镖？预约时告诉我们。' }]],
+      [{ en: 'Going the other way', zh: '去机场' }, [{ en: 'Drop-offs to KLIA, KLIA2 and Subang work the same way. We plan the pick-up time from your flight so you are not rushing.', zh: '送机去 KLIA、KLIA2 和梳邦机场也一样。我们按你的航班时间安排出发，不用赶。' }]],
+    ],
+    meta: [{ en: 'KLIA to KL City by Alphard: How It Works | VVIP MSIA', zh: 'KLIA 到吉隆坡市区坐 Alphard | VVIP MSIA' }, { en: 'Private Alphard transfer from KLIA or KLIA2 to KLCC, Bukit Bintang and all of KL: booking, flight tracking, meet at arrivals.', zh: 'KLIA、KLIA2 到 KLCC、武吉免登和吉隆坡各区的 Alphard 私人接送：怎么订、跟进航班、入境大厅接机。' }],
+  },
+  {
+    slug: 'kl-to-genting-private-car', date: '2026-12-09', img: '/images/fleet-kl.webp', to: 'kl-private-car-charter',
+    title: { en: 'KL to Genting Highlands: private car or bus?', zh: '吉隆坡去云顶：包车还是坐巴士？' },
+    lead: { en: 'Genting is one of the most popular day trips from Kuala Lumpur. Here is how a private car compares with taking the bus, so you can pick what fits your group.', zh: '云顶是吉隆坡最热门的一日游之一。这篇比较包车和坐巴士，让你按自己的情况选。' },
+    body: [
+      [{ en: 'When the bus makes sense', zh: '什么时候坐巴士就好' }, [{ en: 'If you are travelling alone or as a couple, on a tight budget, and happy to follow a fixed schedule from a bus terminal, the bus is the cheapest way up.', zh: '一个人或两个人去、预算有限、也不介意跟着固定班次从巴士站出发，坐巴士最省钱。' }]],
+      [{ en: 'When a private car is worth it', zh: '什么时候包车比较值' }, [{ en: 'A private Alphard picks you up at your hotel or home and leaves when you are ready. It makes sense for families with children or elderly parents, groups who would otherwise buy several tickets, travellers with luggage, and anyone who wants to stop along the way, such as at Batu Caves or Chin Swee Temple.', zh: '包一辆 Alphard，从你的酒店或住家出发，你准备好了就走。适合带小孩或长辈的家庭、人多要买好几张票的团体、带行李的旅客，以及想沿途停一停的人，比如黑风洞或清水岩庙。' }]],
+      [{ en: 'What our Genting day trip includes', zh: '我们的云顶一日游包括什么' }, [{ en: 'An Alphard with chauffeur for the day, fuel and tolls included, and the option of a Chinese or Malay driver. The price depends on your pick-up point and how many hours you stay; send us the details and we quote.', zh: '一整天 Alphard 配司机，含油费和过路费，可以选华人或马来司机。价格看上车地点和停留多久；把详情发给我们，我们报价。' }]],
+    ],
+    meta: [{ en: 'KL to Genting: Private Car or Bus? | VVIP MSIA', zh: '吉隆坡去云顶：包车还是巴士？| VVIP MSIA' }, { en: 'Comparing a private Alphard and the bus from Kuala Lumpur to Genting Highlands, for families, groups and day trips.', zh: '吉隆坡去云顶高原，包 Alphard 和坐巴士的比较，适合家庭、团体和一日游。' }],
+  },
+];
+const ART_UI = { index: { en: 'Guides', zh: '攻略与问答' }, indexLead: { en: 'Straight answers to what people ask before booking a bodyguard or a private chauffeur in Kuala Lumpur.', zh: '预约吉隆坡保镖或私人司机之前，大家最常问的问题，这里直接回答。' }, read: { en: 'Read', zh: '阅读' }, next: { en: 'The service for this', zh: '相关服务' }, more: { en: 'More guides', zh: '更多攻略' } };
+
+function renderArticle(a) {
+  const box = $('[data-article]');
+  if (!box || !a) return;
+  const svc = GUIDES.find((g) => g.slug === a.to);
+  box.innerHTML = `
+  <article class="wrap case city guide article">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${U('/')}">${ic('arrow-left')} ${L(UI.home)}</a><span class="sep" aria-hidden="true"></span><a href="${U('/guides/')}">${L(ART_UI.index)}</a><span class="sep" aria-hidden="true"></span><span aria-current="page">${L(a.title)}</span></nav>
+    <header class="art-head">
+      <h1 class="h1 rv" style="--i:1">${L(a.title)}</h1>
+      <p class="lead rv" style="--i:2">${L(a.lead)}</p>
+    </header>
+    <figure class="photo rv art-photo"><img src="${a.img}" width="1200" height="800" alt="" decoding="async"></figure>
+    ${a.body.map(([h, ps]) => `<section class="case-block rv"><h2>${L(h)}</h2>${ps.map((p) => `<p class="body">${L(p)}</p>`).join('')}</section>`).join('')}
+    ${svc ? `<section class="case-block rv art-next"><h2>${L(ART_UI.next)}</h2><p class="body">${L(svc.lead)}</p>
+      <div class="btn-row" style="margin-top:22px"><a class="btn" href="${U(`/${svc.slug}/`)}">${guideLabel(svc)} ${ic('arrow-right')}</a><a class="btn btn-ghost" href="${SITE.waLink}" target="_blank" rel="noopener">${ic('message')} ${L(UI.ctaBtn)}</a></div></section>` : ''}
+    <nav class="section city-links" aria-label="${esc(L(ART_UI.more))}">
+      <h2 class="chip-label rv" style="margin-bottom:20px">${L(ART_UI.more)}</h2>
+      <ul class="city-list rv">${ARTICLES.filter((x) => x !== a).map((x) => `<li><a href="${U(`/guides/${x.slug}/`)}">${L(x.title)} ${ic('arrow-up-right')}</a></li>`).join('')}</ul>
+    </nav>
+  </article>`;
+  zhWrap(box);
+}
+function renderArticleIndex() {
+  const box = $('[data-article]');
+  if (!box) return;
+  box.innerHTML = `
+  <article class="wrap case city guide article">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${U('/')}">${ic('arrow-left')} ${L(UI.home)}</a><span class="sep" aria-hidden="true"></span><span aria-current="page">${L(ART_UI.index)}</span></nav>
+    <header class="art-head">
+      <h1 class="h1 rv" style="--i:1">${L(ART_UI.index)}</h1>
+      <p class="lead rv" style="--i:2">${L(ART_UI.indexLead)}</p>
+    </header>
+    <ul class="art-list rv">${ARTICLES.map((x) => `<li><a href="${U(`/guides/${x.slug}/`)}"><span class="h3">${L(x.title)}</span><span class="body">${L(x.lead)}</span><span class="art-go">${L(ART_UI.read)} ${ic('arrow-right')}</span></a></li>`).join('')}</ul>
+    <nav class="section city-links" aria-label="${esc(L(KL_MORE))}">
+      <h2 class="chip-label rv" style="margin-bottom:20px">${L(KL_MORE)}</h2>
+      <ul class="city-list rv">${GUIDES.map((x) => `<li><a href="${U(`/${x.slug}/`)}">${guideLabel(x)} ${ic('arrow-up-right')}</a></li>`).join('')}</ul>
+    </nav>
+  </article>`;
+  zhWrap(box);
+}
+
 
 /* =========================================================================
    CITY PAGE
@@ -2787,6 +2901,7 @@ function metaFor(r) {
   };
   const gd = r.page === 'guide' ? GUIDES.find((x) => x.slug === r.slug) : null;
   if (gd) return gd.meta.map(L);
+  if (r.page === 'article') { const ar = ARTICLES.find((x) => x.slug === r.slug); return ar ? ar.meta.map(L) : [L({ en: 'Guides: Bodyguard & Chauffeur in KL | VVIP MSIA', zh: '攻略与问答：吉隆坡保镖与包车 | VVIP MSIA' }), L(ART_UI.indexLead)]; }
   if (p) {
     const rate = L(p.setup)[1];
     const rv = rate ? rate[1].replace(/<small>|<br>/g, lang === 'zh' ? '，' : ', ').replace(/<[^>]+>/g, '') : '';
@@ -2822,6 +2937,7 @@ function applyMeta() {
   setMeta('link[hreflang="x-default"]', 'href', en, { tag: 'link', attrs: { rel: 'alternate', hreflang: 'x-default' } });
   const crumbs = [[L(UI.home), BASE + U('/')]];
   if (route.page === 'project') crumbs.push([L({ en: 'Scenarios', zh: '服务场景' }), BASE + U(`/${WORK}/`)], [L(bySlug(route.slug).title), self]);
+  else if (route.page === 'article') { crumbs.push([L(ART_UI.index), BASE + U('/guides/')]); if (route.slug) crumbs.push([L(ARTICLES.find((x) => x.slug === route.slug).title), self]); }
   else if (route.page === 'guide') { const kl = CITIES.find((x) => x.key === 'kl'); crumbs.push([L(kl.name), BASE + U(`/${kl.slug}/`)], [guideLabel(GUIDES.find((x) => x.slug === route.slug)), self]); }
   else if (route.page === 'city') crumbs.push([L(UI.areas), BASE + U('/#coverage')], [L(CITIES.find((x) => x.slug === route.slug).name), self]);
   else if (route.page !== 'home') crumbs.push([title.split(' | ')[0], self]);
@@ -2834,6 +2950,7 @@ function applyMeta() {
   if (route.page === 'city') { const c = CITIES.find((x) => x.slug === route.slug); graph.push({ '@type': 'Service', name: L(c.linkLabel), serviceType: 'Bodyguard and chauffeur service', provider: { '@id': BASE + '/#org' }, areaServed: { '@type': 'City', name: c.name.en } }); }
   if (route.page === 'guide') { const gd = GUIDES.find((x) => x.slug === route.slug); graph.push({ '@type': 'Service', name: L(gd.service), description: L(gd.meta[1]), provider: { '@id': BASE + '/#org' }, areaServed: { '@type': 'City', name: 'Kuala Lumpur' },
     ...(gd.price ? { offers: { '@type': 'Offer', price: gd.price.replace(/\D/g, ''), priceCurrency: 'MYR', description: gd.unit } } : {}) }); }
+  if (route.page === 'article' && route.slug) { const ar = ARTICLES.find((x) => x.slug === route.slug); graph.push({ '@type': 'Article', headline: L(ar.title), description: L(ar.meta[1]), datePublished: ar.date, dateModified: ar.date, image: BASE + ar.img, inLanguage: lang === 'zh' ? 'zh-Hans' : 'en', author: { '@id': BASE + '/#org' }, publisher: { '@id': BASE + '/#org' }, mainEntityOfPage: self }); }
   let ld = document.getElementById('ld-page');
   if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ld-page'; document.head.appendChild(ld); }
   ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
@@ -2852,6 +2969,9 @@ function parsePath(pathname) {
   if (m && m[1] === WORK && bySlug(m[2])) return { page: 'project', slug: m[2], path: `/${WORK}/${m[2]}/` };
   const c = CITIES.find((x) => '/' + x.slug === p);
   if (c) return { page: 'city', slug: c.slug, path: `/${c.slug}/` };
+  if (p === '/guides') return { page: 'article', slug: null, path: '/guides/' };
+  const am = p.match(/^\/guides\/([a-z0-9-]+)$/);
+  if (am && ARTICLES.find((x) => x.slug === am[1])) return { page: 'article', slug: am[1], path: `/guides/${am[1]}/` };
   const gd = GUIDES.find((x) => '/' + x.slug === p);
   if (gd) return { page: 'guide', slug: gd.slug, path: `/${gd.slug}/` };
   return { page: 'not-found', path: null };
@@ -2868,6 +2988,7 @@ function showRoute() {
   if (route.page === 'project') renderProject(bySlug(route.slug));
   if (route.page === 'city') renderCity(CITIES.find((c) => c.slug === route.slug));
   if (route.page === 'guide') renderGuide(GUIDES.find((x) => x.slug === route.slug));
+  if (route.page === 'article') { if (route.slug) renderArticle(ARTICLES.find((x) => x.slug === route.slug)); else renderArticleIndex(); }
   applyMeta();
   setNav(route.page);
   observeReveals(pages[route.page] || document);
