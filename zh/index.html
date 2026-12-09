@@ -1232,6 +1232,48 @@ html[lang^="zh"] body { line-break: strict; }
 .art-list .body { color: var(--muted); max-width: 760px; }
 .art-go { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); }
 
+/* HERO v2: split headline, photo card, trust bar */
+.hero-band--split { min-height: 0; display: block; }
+.hero--split { padding-top: clamp(104px, 11vw, 150px) !important; padding-bottom: clamp(40px, 5vw, 72px) !important; }
+.hero--split .hero-kicker { letter-spacing: .16em; font-size: 12px; margin-bottom: clamp(18px, 2.4vw, 30px); }
+.hero-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+.hero--split .hero-title { font-size: clamp(96px, 12.5vw, 196px); }
+.hero--split .hero-name { font-size: clamp(28px, 3vw, 44px); }
+.hero-side { padding-bottom: .6em; }
+.hero-side .hero-role { font-size: clamp(16px, 1.25vw, 19px); color: var(--muted); margin: 0; max-width: 42ch; }
+.hero-side .hero-book { margin: 18px 0 16px; }
+.hero-side .btn-row { margin: 0; }
+.hero-ig { display: inline-flex; align-items: center; gap: 9px; margin-top: 18px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--steel-hi); border-bottom: 1px solid rgba(157, 187, 224, .35); padding-bottom: 4px; }
+.hero-ig .ic { width: 15px; height: 15px; }
+.hero-ig:hover { color: #fff; border-bottom-color: var(--steel-hi); }
+html[lang^="zh"] .hero-ig { letter-spacing: .06em; }
+.hero-shot { position: relative; margin: clamp(36px, 4.5vw, 64px) 0 0; aspect-ratio: 16 / 7; overflow: hidden; border: 1px solid var(--line-strong); background: #0d141e; }
+.hero-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 45%; filter: saturate(.85) contrast(1.04); }
+.hero-shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 17, 25, .55), transparent 40%); pointer-events: none; }
+.hero-shot figcaption { position: absolute; left: clamp(14px, 2vw, 24px); bottom: clamp(14px, 2vw, 22px); z-index: 1; background: rgba(11, 17, 25, .7); backdrop-filter: blur(6px); }
+.trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border: 1px solid var(--line-strong); border-top: 0; background: rgba(13, 20, 30, .72); }
+.trust > div { padding: clamp(18px, 2vw, 26px) clamp(16px, 2vw, 26px); border-left: 1px solid var(--line); }
+.trust > div:first-child { border-left: 0; }
+.trust dt { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--steel); margin-bottom: 10px; }
+html[lang^="zh"] .trust dt { letter-spacing: .1em; }
+.trust dd { margin: 0; font-family: var(--font-display); font-size: clamp(18px, 1.5vw, 22px); color: var(--ink); }
+.trust dd.sub { font-family: inherit; font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+@media (max-width: 1023px) {
+  .hero-top { grid-template-columns: 1fr; gap: 24px; align-items: start; }
+  .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust > div:nth-child(3) { border-left: 0; }
+  .trust > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 760px) {
+  .hero--split { padding-top: 104px !important; }
+  .hero--split .hero-kicker { font-size: 10.5px; letter-spacing: .1em; }
+  .hero--split .hero-title { font-size: clamp(88px, 28vw, 130px); }
+  .hero-shot { aspect-ratio: 4 / 3; }
+  .hero-shot img { object-position: 24% 40%; }
+  .hero-side .btn-row .btn { flex: 1 1 auto; justify-content: center; }
+}
+@media (max-width: 480px) { .trust { grid-template-columns: 1fr; } .trust > div { border-left: 0 !important; } .trust > div + div { border-top: 1px solid var(--line); } }
+
 </style>
 <meta property="og:locale" content="zh_CN"><link rel="canonical" href="https://www.vvipmsia.com/zh/"><link rel="alternate" hreflang="en" href="https://www.vvipmsia.com/"><link rel="alternate" hreflang="zh-Hans" href="https://www.vvipmsia.com/zh/"><link rel="alternate" hreflang="x-default" href="https://www.vvipmsia.com/"><script type="application/ld+json" id="ld-page">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"豪华私人包机","description":"尊享既高效又高端的私人空中旅程。","provider":{"@id":"https://www.vvipmsia.com/#org"},"areaServed":["Kuala Lumpur","Johor Bahru","Batu Pahat","Penang","Thailand"]},{"@type":"Service","name":"泰国一站式服务","description":"在泰国的保护、护送和尊享体验，由同一个团队安排。","provider":{"@id":"https://www.vvipmsia.com/#org"},"areaServed":["Kuala Lumpur","Johor Bahru","Batu Pahat","Penang","Thailand"]},{"@type":"Service","name":"长途包车","description":"一辆或多辆车，长途、团体、跨境出行都可以。","provider":{"@id":"https://www.vvipmsia.com/#org"},"areaServed":["Kuala Lumpur","Johor Bahru","Batu Pahat","Penang","Thailand"]},{"@type":"Service","name":"机场接送","description":"Alphard 配司机来回机场，按趟报价。","provider":{"@id":"https://www.vvipmsia.com/#org"},"areaServed":["Kuala Lumpur","Johor Bahru","Batu Pahat","Penang","Thailand"]},{"@type":"Service","name":"私人司机 · 市区包车","description":"市区内 Alphard 配专属司机，按小时计。不包括机场接送。","provider":{"@id":"https://www.vvipmsia.com/#org"},"areaServed":["Kuala Lumpur","Johor Bahru","Batu Pahat","Penang","Thailand"]},{"@type":"Service","name":"保镖兼司机（不包车）","description":"一个人开你的车、负责护卫，跟你一整天。","provider":{"@id":"https://www.vvipmsia.com/#org"},"areaServed":["Kuala Lumpur","Johor Bahru","Batu Pahat","Penang","Thailand"],"offers":{"@type":"Offer","price":"450","priceCurrency":"MYR","description":"8 hours"}}]}</script></head>
 <body>
@@ -1326,26 +1368,32 @@ html[lang^="zh"] body { line-break: strict; }
 <!-- HOME -->
 <section class="page" data-page="home" data-title="VVIP Malaysia Team Services | Bodyguard, Chauffeur &amp; Private Jet" data-title-zh="VVIP 马来西亚精英团队服务 | 保镖、司机、私人飞机" aria-label="Home">
 
-  <div class="hero-band">
-    <figure class="hero-bg" aria-hidden="true"><img src="/images/hero-team-lobby.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async"></figure>
+  <div class="hero-band hero-band--split">
     <div class="hero-threads" aria-hidden="true" data-threads=""></div>
-    <div class="wrap hero hero--cine">
-      <div class="hero-copy">
-        <p class="hero-kicker hero-in" style="--i:0"><img src="/images/logo-mark-sm.webp" width="96" height="86" alt=""><span data-zh="专业护卫 · 高端交通与私人飞机 · 尊享体验" data-en="Professional protection · Premium transportation &amp;amp; private aviation · Exclusive experiences" data-zw="1"><span class="zw" data-zw="1">专业</span><span class="zw" data-zw="1">护卫</span> · 高端<span class="zw" data-zw="1">交通</span>与<span class="zw" data-zw="1">私人</span><span class="zw" data-zw="1">飞机</span> · 尊享<span class="zw" data-zw="1">体验</span></span></p>
+    <div class="wrap hero hero--cine hero--split">
+      <p class="hero-kicker hero-in" style="--i:0"><img src="/images/logo-mark-sm.webp" width="96" height="86" alt=""><span data-zh="专业护卫 · 高端交通与私人飞机 · 尊享体验" data-en="Professional protection · Premium transportation &amp;amp; private aviation · Exclusive experiences" data-zw="1"><span class="zw" data-zw="1">专业</span><span class="zw" data-zw="1">护卫</span> · 高端<span class="zw" data-zw="1">交通</span>与<span class="zw" data-zw="1">私人</span><span class="zw" data-zw="1">飞机</span> · 尊享<span class="zw" data-zw="1">体验</span></span></p>
+      <div class="hero-top">
         <h1 class="hero-h1"><span class="hero-title display" data-letters=""><span class="ch" style="--i:0">V</span><span class="ch" style="--i:1">V</span><span class="ch" style="--i:2">I</span><span class="ch" style="--i:3">P</span></span> <span class="hero-name hero-in" style="--i:1" data-zh="MSIA &lt;em class=k&gt;精英团队&lt;/em&gt;服务" data-en="MSIA &lt;em class=&quot;k&quot;&gt;Team&lt;/em&gt; Services" data-zw="1">MSIA <em class="k"><span class="zw">精英</span><span class="zw">团队</span></em><span class="zw">服务</span></span></h1>
-        <div class="hero-meta">
-          <p class="hero-role hero-in" style="--i:2" data-zh="VVIP Malaysia 提供专业人身保护、保镖服务、豪华司机接送和私人飞机安排。" data-en="VVIP Malaysia provides professional personal protection, bodyguard services, luxury chauffeur transportation and private jet arrangements." data-zw="1">VVIP Malaysia <span class="zw">提供</span><span class="zw">专业</span><span class="zw">人身</span><span class="zw">保护</span>、<span class="zw">保镖</span><span class="zw">服务</span>、<span class="zw">豪华</span><span class="zw">司机</span><span class="zw">接送</span>和<span class="zw">私人</span><span class="zw">飞机</span><span class="zw">安排</span>。</p>
-          <ul class="chips hero-in" style="--i:3" aria-label="Facts">
-            <li class="chip is-place" data-zh="马来西亚 · 泰国" data-en="Malaysia · Thailand">马来西亚 · 泰国</li>
-            <li><a class="chip chip-link" href="https://www.instagram.com/vvipmsiateamservices_/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"></use></svg><span data-zh="在 Instagram 看我们的客户" data-en="See our clients on Instagram">在 Instagram 看我们的客户</span></a></li>
-          </ul>
-        </div>
-        <p class="hero-book hero-in" style="--i:4" data-zh="预约你的专属 VVIP 体验" data-en="Book your exclusive VVIP experience">预约你的专属 VVIP 体验</p>
-        <div class="btn-row hero-in" style="--i:4">
-          <a class="btn" href="https://wa.link/thwstq" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message"></use></svg> <span data-zh="WhatsApp 咨询" data-en="WhatsApp us">WhatsApp 咨询</span></a>
-          <a class="btn btn-ghost" href="/zh/services/" data-zh="看服务与价格" data-en="See services">看服务与价格</a>
+        <div class="hero-side hero-in" style="--i:2">
+          <p class="hero-role" data-zh="VVIP Malaysia 提供专业人身保护、保镖服务、豪华司机接送和私人飞机安排。" data-en="VVIP Malaysia provides professional personal protection, bodyguard services, luxury chauffeur transportation and private jet arrangements." data-zw="1">VVIP Malaysia <span class="zw">提供</span><span class="zw">专业</span><span class="zw">人身</span><span class="zw">保护</span>、<span class="zw">保镖</span><span class="zw">服务</span>、<span class="zw">豪华</span><span class="zw">司机</span><span class="zw">接送</span>和<span class="zw">私人</span><span class="zw">飞机</span><span class="zw">安排</span>。</p>
+          <p class="hero-book" data-zh="预约你的专属 VVIP 体验" data-en="Book your exclusive VVIP experience">预约你的专属 VVIP 体验</p>
+          <div class="btn-row">
+            <a class="btn" href="https://wa.link/thwstq" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message"></use></svg> <span data-zh="WhatsApp 咨询" data-en="WhatsApp us">WhatsApp 咨询</span></a>
+            <a class="btn btn-ghost" href="/zh/services/" data-zh="看服务与价格" data-en="See services">看服务与价格</a>
+          </div>
+          <a class="hero-ig" href="https://www.instagram.com/vvipmsiateamservices_/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"></use></svg><span data-zh="在 Instagram 看我们的客户" data-en="See our clients on Instagram">在 Instagram 看我们的客户</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
         </div>
       </div>
+      <figure class="hero-shot hero-in" style="--i:3">
+        <img src="/images/hero-team-lobby.webp" width="1600" height="900" alt="VVIP MSIA team in uniform walking into a hotel lobby" fetchpriority="high" decoding="async">
+        <figcaption class="chip is-place" data-zh="马来西亚 · 泰国" data-en="Malaysia · Thailand">马来西亚 · 泰国</figcaption>
+      </figure>
+      <dl class="trust hero-in" style="--i:4">
+        <div><dt data-zh="服务地区" data-en="Coverage">服务地区</dt><dd data-zh="马来西亚与泰国" data-en="Malaysia &amp;amp; Thailand">马来西亚与泰国</dd><dd class="sub" data-zh="吉隆坡 · 新山 · 峇株巴辖 · 槟城" data-en="KL · JB · Batu Pahat · Penang">吉隆坡 · 新山 · 峇株巴辖 · 槟城</dd></div>
+        <div><dt data-zh="保镖兼司机" data-en="Bodyguard cum driver">保镖兼司机</dt><dd data-zh="RM450 / 8 小时" data-en="RM450 · 8 hours">RM450 / 8 小时</dd><dd class="sub" data-zh="超时 RM40 / 小时" data-en="Overtime RM40/hour">超时 RM40 / 小时</dd></div>
+        <div><dt data-zh="司机" data-en="Drivers">司机</dt><dd data-zh="华人与马来司机" data-en="Chinese &amp;amp; Malay">华人与马来司机</dd><dd class="sub" data-zh="中文、英文、马来文都可以沟通" data-en="Book in Chinese, English or Malay">中文、英文、马来文都可以沟通</dd></div>
+        <div><dt data-zh="包车价格" data-en="Chauffeur rates">包车价格</dt><dd data-zh="含油费和过路费" data-en="Fuel &amp;amp; tolls included">含油费和过路费</dd><dd class="sub" data-zh="市区 Alphard RM110 / 小时，最少 3 小时" data-en="City Alphard RM110/hour, min. 3 hours">市区 Alphard RM110 / 小时，最少 3 小时</dd></div>
+      </dl>
     </div>
   </div>
 

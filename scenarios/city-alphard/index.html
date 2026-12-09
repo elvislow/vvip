@@ -1232,6 +1232,48 @@ html[lang^="zh"] body { line-break: strict; }
 .art-list .body { color: var(--muted); max-width: 760px; }
 .art-go { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); }
 
+/* HERO v2: split headline, photo card, trust bar */
+.hero-band--split { min-height: 0; display: block; }
+.hero--split { padding-top: clamp(104px, 11vw, 150px) !important; padding-bottom: clamp(40px, 5vw, 72px) !important; }
+.hero--split .hero-kicker { letter-spacing: .16em; font-size: 12px; margin-bottom: clamp(18px, 2.4vw, 30px); }
+.hero-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+.hero--split .hero-title { font-size: clamp(96px, 12.5vw, 196px); }
+.hero--split .hero-name { font-size: clamp(28px, 3vw, 44px); }
+.hero-side { padding-bottom: .6em; }
+.hero-side .hero-role { font-size: clamp(16px, 1.25vw, 19px); color: var(--muted); margin: 0; max-width: 42ch; }
+.hero-side .hero-book { margin: 18px 0 16px; }
+.hero-side .btn-row { margin: 0; }
+.hero-ig { display: inline-flex; align-items: center; gap: 9px; margin-top: 18px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--steel-hi); border-bottom: 1px solid rgba(157, 187, 224, .35); padding-bottom: 4px; }
+.hero-ig .ic { width: 15px; height: 15px; }
+.hero-ig:hover { color: #fff; border-bottom-color: var(--steel-hi); }
+html[lang^="zh"] .hero-ig { letter-spacing: .06em; }
+.hero-shot { position: relative; margin: clamp(36px, 4.5vw, 64px) 0 0; aspect-ratio: 16 / 7; overflow: hidden; border: 1px solid var(--line-strong); background: #0d141e; }
+.hero-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 45%; filter: saturate(.85) contrast(1.04); }
+.hero-shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 17, 25, .55), transparent 40%); pointer-events: none; }
+.hero-shot figcaption { position: absolute; left: clamp(14px, 2vw, 24px); bottom: clamp(14px, 2vw, 22px); z-index: 1; background: rgba(11, 17, 25, .7); backdrop-filter: blur(6px); }
+.trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border: 1px solid var(--line-strong); border-top: 0; background: rgba(13, 20, 30, .72); }
+.trust > div { padding: clamp(18px, 2vw, 26px) clamp(16px, 2vw, 26px); border-left: 1px solid var(--line); }
+.trust > div:first-child { border-left: 0; }
+.trust dt { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--steel); margin-bottom: 10px; }
+html[lang^="zh"] .trust dt { letter-spacing: .1em; }
+.trust dd { margin: 0; font-family: var(--font-display); font-size: clamp(18px, 1.5vw, 22px); color: var(--ink); }
+.trust dd.sub { font-family: inherit; font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+@media (max-width: 1023px) {
+  .hero-top { grid-template-columns: 1fr; gap: 24px; align-items: start; }
+  .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust > div:nth-child(3) { border-left: 0; }
+  .trust > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 760px) {
+  .hero--split { padding-top: 104px !important; }
+  .hero--split .hero-kicker { font-size: 10.5px; letter-spacing: .1em; }
+  .hero--split .hero-title { font-size: clamp(88px, 28vw, 130px); }
+  .hero-shot { aspect-ratio: 4 / 3; }
+  .hero-shot img { object-position: 24% 40%; }
+  .hero-side .btn-row .btn { flex: 1 1 auto; justify-content: center; }
+}
+@media (max-width: 480px) { .trust { grid-template-columns: 1fr; } .trust > div { border-left: 0 !important; } .trust > div + div { border-top: 1px solid var(--line); } }
+
 </style>
 <meta property="og:locale" content="en_MY"><link rel="canonical" href="https://www.vvipmsia.com/scenarios/city-alphard/"><link rel="alternate" hreflang="en" href="https://www.vvipmsia.com/scenarios/city-alphard/"><link rel="alternate" hreflang="zh-Hans" href="https://www.vvipmsia.com/zh/scenarios/city-alphard/"><link rel="alternate" hreflang="x-default" href="https://www.vvipmsia.com/scenarios/city-alphard/"><script type="application/ld+json" id="ld-page">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.vvipmsia.com/"},{"@type":"ListItem","position":2,"name":"Scenarios","item":"https://www.vvipmsia.com/scenarios/"},{"@type":"ListItem","position":3,"name":"Private Chauffeur Service","item":"https://www.vvipmsia.com/scenarios/city-alphard/"}]}]}</script></head>
 <body>
